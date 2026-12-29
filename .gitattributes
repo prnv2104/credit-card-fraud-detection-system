@@ -1,0 +1,4 @@
+*.sql text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+docs/demo.html linguist-generated=true

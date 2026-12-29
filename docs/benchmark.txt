@@ -1,0 +1,10 @@
+VERSION()	row_count
+8.0.46	100000
+EXPLAIN
+-> Aggregate: count(0), avg(if((bench_history.`status` = 'SUCCESS'),bench_history.amount,NULL))  (cost=8810 rows=1) (actual time=23.4..23.4 rows=1 loops=1)
+    -> Filter: ((bench_history.card_id = 42) and (bench_history.transaction_time between '2025-02-01' and '2025-03-03'))  (cost=8810 rows=1) (actual time=10.5..23.2 rows=432 loops=1)
+        -> Table scan on bench_history  (cost=8810 rows=80091) (actual time=0.764..18.6 rows=100000 loops=1)
+
+EXPLAIN
+-> Aggregate: count(0), avg(if((bench_history.`status` = 'SUCCESS'),bench_history.amount,NULL))  (cost=563 rows=1) (actual time=1.78..1.78 rows=1 loops=1)
+    -> Index range scan on bench_history using idx_card_history over (card_id = 42 AND '2025-02-01 00:00:00' <= transaction_time <= '2025-03-03 00:00:00'), with index condition: ((bench_history.card_id = 42) and (bench_history.transaction_time between '2025-02-01' and '2025-03-03'))  (cost=519 rows=432) (actual time=0.845..1.69 rows=432 loops=1)
