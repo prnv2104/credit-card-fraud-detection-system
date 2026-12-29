@@ -56,7 +56,7 @@ SELECT table_name AS reporting_view FROM information_schema.views
 WHERE table_schema=DATABASE() ORDER BY table_name;
 
 -- 5. Check the columns of the index used for card history.
--- For the 100,000-row comparison, run tools/benchmark.sql separately.
+-- For the 100,000-row comparison, run sql/benchmark.sql separately.
 SELECT index_name, seq_in_index, column_name
 FROM information_schema.statistics
 WHERE table_schema=DATABASE() AND table_name='Transactions' AND index_name='idx_card_history'

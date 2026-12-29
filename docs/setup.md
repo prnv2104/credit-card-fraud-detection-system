@@ -2,38 +2,38 @@
 
 ## SQL only
 
-Use MySQL 8.0.18 or later in the 8.0 series with InnoDB. The benchmark uses `EXPLAIN ANALYZE`. The sample database is separate from the earlier project and should be empty at first installation.
+Run all terminal commands from the repository root. The SQL files live under [sql](../sql). Use MySQL 8.0.18 or later in the 8.0 series with InnoDB. The benchmark uses `EXPLAIN ANALYZE`. The sample database is separate from the earlier project and should be empty at first installation.
 
-From the repository root, open the MySQL CLI and run the setup once.
+Open the MySQL CLI and run the setup once.
 
 ```bash
 mysql -u root -p
 ```
 
 ```sql
-SOURCE setup.sql
+SOURCE sql/setup.sql
 USE CreditCardFraudDemo;
 SHOW FULL TABLES;
-SOURCE walkthrough.sql
+SOURCE sql/walkthrough.sql
 SELECT * FROM ReviewQueue ORDER BY risk_score DESC, alert_id DESC;
 CALL GetCustomerTransactions(1);
 CALL CustomerTotalSpending(1);
 CALL HighValueTransactionsReport(100000);
-SOURCE analytics.sql
-SOURCE tools/benchmark.sql
+SOURCE sql/analytics.sql
+SOURCE sql/benchmark.sql
 ```
 
 For MySQL Workbench, execute each file in the order below, in the same connection. Stop if an error occurs. `SOURCE` is a MySQL CLI command.
 
-1. `schema.sql`
-2. `indexes.sql`
-3. `fraud_detection.sql`
-4. `views.sql`
-5. `procedures.sql`
-6. `triggers.sql`
-7. `sample_data.sql`
-8. `walkthrough.sql` for the guided examples
-9. `analytics.sql` for the reports
+1. `sql/schema.sql`
+2. `sql/indexes.sql`
+3. `sql/fraud_detection.sql`
+4. `sql/views.sql`
+5. `sql/procedures.sql`
+6. `sql/triggers.sql`
+7. `sql/sample_data.sql`
+8. `sql/walkthrough.sql` for the guided examples
+9. `sql/analytics.sql` for the reports
 
 If the demo already exists, inspect it before running any initialization scripts. There is no automatic reset, no migration of old rows, and no need to reapply the rules to seeded transactions.
 
@@ -62,7 +62,7 @@ There should be one payment. Changing the amount with that same request key shou
 Complete SQL setup first. From the MySQL CLI use the following script to create a new local demo account on MySQL 8.0.18+. Stop if the account exists. The script prints a generated password once. It grants read access to the dashboard views, rule catalogue and request lookup columns, plus permission to execute the two write procedures.
 
 ```sql
-SOURCE tools/local_account.sql
+SOURCE sql/local_account.sql
 ```
 
 The Compose setup creates its own account and permissions inside the database container.
@@ -134,10 +134,10 @@ The suite reserves a random `CardWatchTest_…` schema, executes the same SQL fi
 
 ### Reproduce the index comparison
 
-Use `SOURCE tools/benchmark.sql` from the CLI with the demo database selected. The script generates 100,000 synthetic rows for 100 cards in a temporary InnoDB table. It applies the same date range and card ID twice. One query ignores the index and the other lets the optimizer choose.
+Use `SOURCE sql/benchmark.sql` from the CLI with the demo database selected. The script generates 100,000 synthetic rows for 100 cards in a temporary InnoDB table. It applies the same date range and card ID twice. One query ignores the index and the other lets the optimizer choose.
 
 Read the **actual rows** from the table scan or index range scan at the bottom of each plan. The aggregate outputs one row in both plans. MySQL 8.0.46 read 100,000 versus 432 rows in [the captured run](benchmark.txt). Plan costs are estimates. Wall-clock timings vary by hardware and cache state.
 
 ## Regenerate the offline demo
 
-Before changing a freshly seeded database, run `python -m tools.export_demo` using the app environment. It writes `CardWatch.html` in the current directory. It embeds the current synthetic snapshot, including case notes, so use only an untouched demo database. The HTML supports search, filters, CSV export and temporary practice decisions. Reloading discards those decisions. Simulating new payments requires the live server.
+Before changing a freshly seeded database, run `python -m tools.export_demo` using the app environment. It writes `CardWatch.html` in the current directory. It embeds the current synthetic snapshot, including case notes, so use only an untouched demo database. The checked-in [offline demo](demo.html) comes from the same export. To update it, verify that all rows are synthetic and copy the new file to `docs/demo.html`. The HTML supports search, filters, CSV export and temporary practice decisions. Reloading discards those decisions. Simulating new payments requires the live server.

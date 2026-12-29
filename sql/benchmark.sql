@@ -1,5 +1,5 @@
 -- Disposable, deterministic 100k-row copy of the card history access pattern.
--- mysql -u root -p CreditCardFraudDemo < tools/benchmark.sql
+-- mysql -u root -p CreditCardFraudDemo < sql/benchmark.sql
 CREATE TEMPORARY TABLE bench_history (
     transaction_id BIGINT PRIMARY KEY, card_id INT NOT NULL,
     transaction_time DATETIME NOT NULL, amount DECIMAL(12,2) NOT NULL,

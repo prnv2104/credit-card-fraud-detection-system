@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CardWatch · Fraud review</title>
+  <link rel="icon" href="data:,">
+  <style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #162b38;
+  --muted: #607182;
+  --line: #dfe6eb;
+  --soft: #f7f9fb;
+  --teal: #08796e;
+  --pale: #e9f7f4;
+  --red: #b73d3b;
+  --orange: #ab6307;
+  --blue: #315eae;
+}
+body {
+  margin: 0;
+  background: #f3f6f8;
+  color: var(--ink);
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 8px;
+  padding: 0;
+  background: none;
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+button:not(:disabled):hover {
+  filter: brightness(0.96);
+}
+:focus-visible {
+  outline: 3px solid #52beb5;
+  outline-offset: 1px;
+}
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+i {
+  display: inline-flex;
+  font-style: normal;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+p,
+small,
+footer {
+  color: var(--muted);
+}
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  width: min(1320px, 92%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.brand,
+nav,
+.title,
+.actions,
+.filters,
+.tools,
+.pager,
+.dialogHead,
+.between,
+.metricLabel,
+.pair {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  gap: 54px;
+  height: 72px;
+}
+.brand {
+  gap: 10px;
+  font-weight: 750;
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+nav {
+  height: 100%;
+  gap: 30px;
+}
+nav button {
+  border-radius: 0;
+  color: var(--muted);
+  height: 100%;
+  border-bottom: 3px solid transparent;
+  padding: 3px 2px 0;
+}
+nav button[aria-current="page"] {
+  color: var(--teal);
+  border-color: var(--teal);
+}
+.badge,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge {
+  margin-left: auto;
+  background: var(--pale);
+  color: #0c6a60;
+  padding: 6px 12px;
+}
+.badge:before,
+.pill:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.title,
+.between,
+.filters,
+.dialogHead {
+  justify-content: space-between;
+  gap: 12px;
+}
+.title {
+  margin: 31px 0 23px;
+}
+h1 {
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -1.15px;
+}
+h2 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+h3 {
+  font-size: 14px;
+}
+.title p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.actions {
+  gap: 12px;
+}
+.primary,
+.secondary {
+  font-size: 14px;
+  min-height: 41px;
+  padding: 0 17px;
+  box-shadow: 0 1px 2px #1e3b5010;
+}
+.primary {
+  background: var(--teal);
+  color: white;
+}
+.secondary,
+.pager button,
+.close {
+  border: 1px solid #d5dfe4;
+  background: white;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 23px;
+}
+.panel,
+.metric,
+dialog {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 2px 3px #17364b04;
+}
+.metric {
+  padding: 17px 20px 16px;
+  min-width: 0;
+}
+.metricLabel {
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+.metricLabel i {
+  color: var(--accent);
+}
+.metric strong {
+  font-size: clamp(22px, 2.1vw, 30px);
+  letter-spacing: -0.9px;
+  line-height: 1.25;
+}
+.metric .between {
+  margin-top: 12px;
+  gap: 4px;
+}
+.metric svg.spark {
+  width: 35%;
+  max-width: 110px;
+  min-width: 40px;
+  flex-shrink: 1;
+}
+.metric small {
+  font-size: 12px;
+  display: block;
+  margin-top: 5px;
+}
+#workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(344px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.list {
+  overflow: hidden;
+}
+.filters {
+  padding: 17px 19px;
+  flex-wrap: wrap;
+}
+.segmented {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  background: #f1f4f6;
+  padding: 3px;
+  gap: 2px;
+}
+.segmented button {
+  height: 30px;
+  color: #586d7e;
+  padding: 0 11px;
+  font-size: 13px;
+  gap: 6px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+.segmented button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #34435325;
+  color: var(--ink);
+  font-weight: 600;
+}
+.segmented span {
+  font-size: 11px;
+  background: #dcece9;
+  color: #0d6d61;
+  padding: 0 6px;
+  border-radius: 9px;
+}
+.tools {
+  gap: 9px;
+}
+input,
+select,
+textarea,
+.search {
+  display: block;
+  background: white;
+  border: 1px solid #d7e0e6;
+  border-radius: 7px;
+  padding: 9px 10px;
+  font-size: 14px;
+  font-weight: 400;
+  min-width: 0;
+  max-width: 100%;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #748496;
+}
+.tools select,
+.search {
+  height: 36px;
+  font-size: 13px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--muted);
+  width: 160px;
+  gap: 7px;
+}
+.search input {
+  padding: 0;
+  border: none;
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  outline: none;
+}
+.search:focus-within {
+  outline: 2px solid #52beb5;
+}
+.tools select {
+  padding: 0 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(165px, 1.65fr) minmax(92px, 1fr) minmax(83px, 0.88fr) minmax(
+      87px,
+      0.8fr
+    );
+  gap: 9px;
+  text-align: left;
+  align-items: center;
+  padding: 0 22px;
+}
+.tableHead {
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  height: 41px;
+  border-block: 1px solid var(--line);
+}
+.tableHead button {
+  font: inherit;
+  justify-content: flex-start;
+  gap: 5px;
+}
+.tableHead button.active {
+  color: var(--teal);
+}
+.tableHead button:last-child,
+.grid > span:last-child {
+  text-align: right;
+  justify-content: flex-end;
+}
+.row {
+  width: 100%;
+  border-radius: 0;
+  height: 72px;
+  border-bottom: 1px solid #e9eef1;
+  font-weight: 500;
+  font-size: 14px;
+}
+.row:hover {
+  background: #f8fafb;
+}
+.row:focus-visible {
+  outline-offset: -4px;
+}
+.row[aria-pressed="true"] {
+  background: #edf8f6;
+  box-shadow: inset 3px 0 0 var(--teal);
+}
+.merchant {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.merchant > span:last-child {
+  min-width: 0;
+}
+.merchant b,
+.row small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  flex-shrink: 0;
+}
+.row small {
+  font-size: 12px;
+  margin-top: 3px;
+  font-weight: 400;
+}
+.row b {
+  font-weight: 600;
+}
+.number {
+  white-space: nowrap;
+}
+.risk {
+  font-size: 13px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.risk b {
+  width: 24px;
+  text-align: right;
+}
+.risk i {
+  width: 44px;
+  height: 5px;
+  border-radius: 5px;
+  background: #e4e9ed;
+  overflow: hidden;
+}
+.risk i:before {
+  content: "";
+  background: currentColor;
+  width: var(--score);
+  border-radius: 5px;
+}
+.high {
+  color: var(--red);
+}
+.medium {
+  color: var(--orange);
+}
+.low {
+  color: var(--blue);
+}
+.row .clock {
+  font-size: 13px;
+}
+.pager {
+  padding: 13px 20px;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pager span {
+  margin-right: auto;
+}
+.pager button,
+.close {
+  height: 32px;
+  width: 32px;
+}
+#detail {
+  overflow: hidden;
+}
+.detailHead,
+.summary,
+.evidence,
+.decision {
+  padding: 19px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.detailHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.detailHead h2 {
+  font-size: 16px;
+}
+.pill {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.pill.ok {
+  color: #0d7465;
+  background: #e6f6ef;
+}
+.pill.bad {
+  color: #b43939;
+  background: #ffefef;
+}
+.pill.open {
+  color: #94540c;
+  background: #fff4df;
+}
+.bigAmount {
+  font-size: 27px;
+  letter-spacing: -1px;
+  line-height: 1.4;
+}
+.summary h3 {
+  font-size: 15px;
+  margin: 2px 0 16px;
+}
+.summary p,
+.decision p,
+.evidence p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 8px;
+  font-size: 13px;
+  margin: 0;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.evidence .between {
+  margin-bottom: 13px;
+}
+.factor {
+  position: relative;
+  padding-left: 16px;
+  margin: 12px 0;
+}
+.factor:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.factor:last-child {
+  margin-bottom: 0;
+}
+.factor b {
+  float: right;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: 7px;
+}
+.factor strong {
+  font-size: 13px;
+}
+.factor p {
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+.decision {
+  border-bottom: 0;
+}
+.decision p {
+  margin-top: 5px;
+  white-space: pre-wrap;
+}
+.wide {
+  width: 100%;
+}
+.empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--muted);
+}
+#rules {
+  padding: 4px 24px;
+}
+.rule {
+  display: grid;
+  align-items: center;
+  gap: 18px;
+  grid-template-columns: 180px 1fr 85px 80px;
+  border-bottom: 1px solid var(--line);
+  padding: 21px 0;
+}
+.rule p {
+  font-size: 13px;
+}
+.rule:last-child {
+  border: 0;
+}
+.rule button {
+  color: var(--teal);
+  font-size: 13px;
+}
+.rule > b {
+  text-align: right;
+}
+footer {
+  text-align: center;
+  font-size: 12px;
+  padding: 26px 0;
+}
+dialog {
+  width: min(448px, 94vw);
+  color: inherit;
+  padding: 24px;
+  max-height: 92dvh;
+}
+dialog::backdrop {
+  background: #10293765;
+  backdrop-filter: blur(3px);
+}
+dialog p {
+  margin-top: 9px;
+  font-size: 13px;
+}
+dialog label,
+legend {
+  font-weight: 600;
+  font-size: 13px;
+}
+dialog label {
+  display: block;
+  margin-top: 15px;
+}
+dialog label:not(.check) > :is(input, textarea, select) {
+  margin-top: 5px;
+  width: 100%;
+}
+dialog small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+}
+fieldset {
+  margin: 18px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 13px 12px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 14px;
+}
+.check input {
+  accent-color: var(--teal);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.pair {
+  gap: 12px;
+}
+.pair label {
+  width: 50%;
+  min-width: 0;
+}
+.problem,
+#error {
+  color: var(--red);
+  margin: 14px 0;
+  font-size: 13px;
+}
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #112c36;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  box-shadow: 0 4px 15px #17222c28;
+  max-width: 95vw;
+  width: max-content;
+  z-index: 3;
+}
+@media (max-width: 1190px) {
+  .wrap {
+    width: 95%;
+  }
+  .grid {
+    padding: 0 14px;
+  }
+  .metric {
+    padding: 14px;
+  }
+  .filters {
+    padding: 14px;
+  }
+  .search {
+    width: 134px;
+  }
+  .segmented button {
+    padding: 0 9px;
+  }
+  #workspace {
+    gap: 15px;
+  }
+  .bar {
+    gap: 35px;
+  }
+}
+@media (max-width: 980px) {
+  #workspace {
+    grid-template-columns: 1fr;
+  }
+  #detail {
+    scroll-margin-top: 16px;
+  }
+  .bar {
+    gap: 22px;
+  }
+  nav {
+    gap: 16px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  #metrics {
+    gap: 10px;
+  }
+  .metric strong {
+    font-size: 21px;
+  }
+  .metric small {
+    font-size: 11px;
+  }
+  .metricLabel {
+    font-size: 12px;
+  }
+  .metric svg.spark {
+    width: 30%;
+  }
+  .row {
+    height: 65px;
+  }
+}
+@media (max-width: 760px) {
+  .wrap {
+    width: 92%;
+  }
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 13px;
+    gap: 5px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 48px;
+    gap: 15px;
+    justify-content: space-between;
+  }
+  nav button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .title {
+    margin: 20px 0 16px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .title p {
+    font-size: 12px;
+  }
+  .primary,
+  .secondary {
+    min-height: 38px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  #metrics {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 15px;
+  }
+  .metric {
+    padding: 12px;
+  }
+  .metric .between {
+    margin-top: 8px;
+  }
+  .metric small {
+    font-size: 11px;
+  }
+  .metricLabel svg {
+    width: 15px;
+  }
+  .metricLabel {
+    gap: 4px;
+  }
+  .metric strong {
+    font-size: 22px;
+  }
+  .rule {
+    grid-template-columns: 1fr 65px 70px;
+    gap: 8px;
+  }
+  .rule p {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .rule b {
+    font-size: 12px;
+  }
+  #rules {
+    padding: 0 15px;
+  }
+}
+@media (max-width: 560px) {
+  nav i {
+    display: none;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(68px, 1fr) 48px 54px;
+    gap: 4px;
+    padding: 0 10px;
+  }
+  .row {
+    font-size: 12px;
+  }
+  .row small,
+  .row .clock,
+  .tableHead {
+    font-size: 11px;
+  }
+  .tableHead button {
+    gap: 2px;
+  }
+  .grid button:last-child {
+    font-size: 0;
+  }
+  .grid button:last-child:before {
+    content: "Time";
+    font-size: 11px;
+  }
+  .avatar,
+  .risk i {
+    display: none;
+  }
+  .risk b {
+    text-align: center;
+  }
+  .risk {
+    justify-content: center;
+  }
+  .merchant {
+    gap: 0;
+  }
+  .tools,
+  .segmented {
+    width: 100%;
+  }
+  .segmented button,
+  .search {
+    flex: 1;
+  }
+  .metric {
+    padding: 10px;
+  }
+  .metric strong {
+    font-size: 20px;
+  }
+  .metric svg.spark {
+    max-width: 42px;
+    min-width: 22px;
+  }
+  .detailHead,
+  .summary,
+  .evidence,
+  .decision {
+    padding: 16px;
+  }
+  .pager {
+    padding: 11px 14px;
+  }
+  #metrics {
+    gap: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .metricLabel i,
+  .metric svg.spark {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1.2fr) 73px 39px 47px;
+  }
+  .actions button {
+    padding: 0 10px;
+  }
+  nav {
+    gap: 3px;
+  }
+  .secondary i {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 36 40" width="31" height="34" aria-hidden="true"><path fill="#087c72" d="M18 1 34 7v13c0 9-9 16-16 19C11 36 2 29 2 20V7z"/><path d="M5 20h7l4-9 5 16 3-7h8" stroke="white" stroke-linejoin="round" stroke-width="2.8" fill="none"/></svg>CardWatch</div>
+    <nav aria-label="Workspace">
+      <button data-tab="queue"><i data-icon="inbox"></i>Review queue</button>
+      <button data-tab="events"><i data-icon="card"></i>Transactions</button>
+      <button data-tab="rules"><i data-icon="sliders"></i>Rules</button>
+    </nav>
+    <div class="badge" id="mode">Synthetic data</div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <div><h1 id="heading">Fraud review</h1><p id="period">Loading transactions…</p></div>
+    <div class="actions">
+      <button class="secondary" id="export"><i data-icon="download"></i>Export CSV</button>
+      <button class="primary" id="simulate"><i data-icon="plus"></i>Simulate payment</button>
+    </div>
+  </div>
+  <section id="metrics" aria-label="Portfolio totals"></section>
+  <div id="error" role="alert" hidden></div>
+  <div id="workspace" hidden>
+    <section class="panel list">
+      <div class="filters">
+        <div id="states" class="segmented" aria-label="Filter by status"></div>
+        <div class="tools">
+          <label class="search"><i data-icon="search"></i>
+            <input type="search" id="query" aria-label="Find transactions" placeholder="Find payment…">
+          </label>
+          <select id="risk" aria-label="Filter by risk">
+            <option value="">All risks</option><option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option><option value="LOW">Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="tableHead grid">
+        <span>Merchant / card</span>
+        <button data-sort="amount">Amount</button>
+        <button data-sort="risk_score">Risk</button>
+        <button data-sort="transaction_id">Time (UTC)</button>
+      </div>
+      <div id="rows"></div>
+      <div class="pager">
+        <span id="page"></span>
+        <button title="Previous page" aria-label="Previous page" id="prev"><i data-icon="left"></i></button>
+        <button title="Next page" aria-label="Next page" id="next"><i data-icon="right"></i></button>
+      </div>
+    </section>
+    <aside id="detail" class="panel" aria-label="Selected payment"></aside>
+  </div>
+  <section class="panel" id="rules" hidden></section>
+  <footer>CardWatch &nbsp;·&nbsp; Synthetic transactions in INR &nbsp;·&nbsp; Times in UTC</footer>
+</main>
+<dialog id="payment">
+  <form id="paymentForm">
+    <div class="dialogHead"><h2>Simulate payment</h2><button class="close" type="button" aria-label="Close"><i data-icon="x"></i></button></div>
+    <p>Try a demo card. MySQL checks the available credit and evaluates all six rules.</p>
+    <label>Demo card<select name="card_id" required></select></label>
+    <small id="credit"></small>
+    <label>Merchant<select name="merchant_id" required></select></label>
+    <div class="pair">
+      <label>Amount (₹)<input name="amount" type="number" step="0.01" min="0.01" max="9999999999.99" value="125000" required></label>
+      <label>City<input name="city" maxlength="50" value="Delhi" required></label>
+    </div>
+    <label>Payment mode<select name="payment_mode"><option>ONLINE</option><option>CHIP</option><option>CONTACTLESS</option><option>SWIPE</option></select></label>
+    <label class="check"><input type="checkbox" name="fail"> Simulate a declined payment</label>
+    <div class="problem" role="alert"></div>
+    <button class="primary wide" type="submit">Run payment</button>
+  </form>
+</dialog>
+<dialog id="review">
+  <form id="reviewForm">
+    <div class="dialogHead"><h2>Review alert</h2><button class="close" type="button" aria-label="Close"><i data-icon="x"></i></button></div>
+    <p id="reviewSummary"></p>
+    <fieldset><legend>Decision</legend>
+      <label class="check"><input type="radio" name="outcome" value="CLEARED" required> Clear alert</label>
+      <label class="check"><input type="radio" name="outcome" value="FRAUD" required> Confirm fraud</label>
+    </fieldset>
+    <label>Review note<textarea name="note" required minlength="3" maxlength="240" rows="3" placeholder="Explain your decision"></textarea></label>
+    <small id="reviewHint"></small>
+    <div class="problem" role="alert"></div>
+    <button class="primary wide" type="submit">Save decision</button>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>window.CARDWATCH_SAMPLE={"events":[{"transaction_id":203,"transaction_time":"2026-12-28T21:50:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":8,"merchant_name":"Nova Tickets","city":"Jaipur","payment_mode":"ONLINE","amount":"112400.00","status":"SUCCESS","decline_reason":null,"alert_id":21,"risk_score":100,"severity":"HIGH","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"HIGH_VALUE","label":"High value","points":55,"evidence":"Amount exceeds the INR 1,00,000 threshold."},{"rule_code":"SPEND_SPIKE","label":"Spending spike","points":35,"evidence":"At least 4 times the 30-day average of INR 1560.00 across 19 approved payments."},{"rule_code":"MERCHANT_RISK","label":"High-risk merchant","points":25,"evidence":"Merchant is classified as high risk in the demo catalogue."}]},{"transaction_id":202,"transaction_time":"2026-12-28T21:15:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":10,"merchant_name":"Jetline Travel","city":"Hyderabad","payment_mode":"ONLINE","amount":"125000.00","status":"SUCCESS","decline_reason":null,"alert_id":20,"risk_score":90,"severity":"HIGH","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"HIGH_VALUE","label":"High value","points":55,"evidence":"Amount exceeds the INR 1,00,000 threshold."},{"rule_code":"SPEND_SPIKE","label":"Spending spike","points":35,"evidence":"At least 4 times the 30-day average of INR 1317.24 across 17 approved payments."}]},{"transaction_id":201,"transaction_time":"2026-12-28T20:40:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":2,"merchant_name":"Pixel Depot","city":"Delhi","payment_mode":"ONLINE","amount":"295000.00","status":"FAILED","decline_reason":"INSUFFICIENT_LIMIT","alert_id":19,"risk_score":100,"severity":"HIGH","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"HIGH_VALUE","label":"High value","points":55,"evidence":"Amount exceeds the INR 1,00,000 threshold."},{"rule_code":"SPEND_SPIKE","label":"Spending spike","points":35,"evidence":"At least 4 times the 30-day average of INR 1468.30 across 20 approved payments."},{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: insufficient limit."}]},{"transaction_id":200,"transaction_time":"2026-12-28T20:03:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":1,"merchant_name":"Cartlane","city":"Mumbai","payment_mode":"ONLINE","amount":"499.00","status":"SUCCESS","decline_reason":null,"alert_id":18,"risk_score":35,"severity":"MEDIUM","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"VELOCITY","label":"Rapid activity","points":35,"evidence":"4 attempts on this card in 5 minutes."}]},{"transaction_id":199,"transaction_time":"2026-12-28T20:02:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":1,"merchant_name":"Cartlane","city":"Mumbai","payment_mode":"ONLINE","amount":"499.00","status":"FAILED","decline_reason":"SIMULATED_FAILURE","alert_id":17,"risk_score":55,"severity":"HIGH","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"FAILURE_BURST","label":"Repeated declines","points":45,"evidence":"3 failed attempts on this card in 10 minutes."},{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: simulated failure."}]},{"transaction_id":198,"transaction_time":"2026-12-28T20:01:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":1,"merchant_name":"Cartlane","city":"Mumbai","payment_mode":"ONLINE","amount":"499.00","status":"FAILED","decline_reason":"SIMULATED_FAILURE","alert_id":16,"risk_score":10,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: simulated failure."}]},{"transaction_id":197,"transaction_time":"2026-12-28T20:00:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":1,"merchant_name":"Cartlane","city":"Mumbai","payment_mode":"ONLINE","amount":"499.00","status":"FAILED","decline_reason":"SIMULATED_FAILURE","alert_id":15,"risk_score":10,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: simulated failure."}]},{"transaction_id":196,"transaction_time":"2026-12-28T18:00:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":8,"merchant_name":"Nova Tickets","city":"Jaipur","payment_mode":"ONLINE","amount":"2100.00","status":"SUCCESS","decline_reason":null,"alert_id":14,"risk_score":25,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"MERCHANT_RISK","label":"High-risk merchant","points":25,"evidence":"Merchant is classified as high risk in the demo catalogue."}]},{"transaction_id":195,"transaction_time":"2026-12-28T17:00:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":3,"merchant_name":"Green Basket","city":"Delhi","payment_mode":"CHIP","amount":"780.00","status":"FAILED","decline_reason":"SIMULATED_FAILURE","alert_id":13,"risk_score":10,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: simulated failure."}]},{"transaction_id":194,"transaction_time":"2026-12-28T14:06:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":7,"merchant_name":"Metro Fuel","city":"Jaipur","payment_mode":"ONLINE","amount":"850.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":193,"transaction_time":"2026-12-28T13:48:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":4,"merchant_name":"Daily Pantry","city":"Pune","payment_mode":"CHIP","amount":"387.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":192,"transaction_time":"2026-12-28T13:30:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":1,"merchant_name":"Cartlane","city":"Bengaluru","payment_mode":"CONTACTLESS","amount":"2524.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":191,"transaction_time":"2026-12-28T13:12:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":7,"merchant_name":"Metro Fuel","city":"Chandigarh","payment_mode":"SWIPE","amount":"2061.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":190,"transaction_time":"2026-12-28T12:54:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":4,"merchant_name":"Daily Pantry","city":"Mumbai","payment_mode":"ONLINE","amount":"1598.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":189,"transaction_time":"2026-12-28T12:36:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":1,"merchant_name":"Cartlane","city":"Delhi","payment_mode":"CHIP","amount":"1135.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":188,"transaction_time":"2026-12-28T12:18:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":7,"merchant_name":"Metro Fuel","city":"Amritsar","payment_mode":"CONTACTLESS","amount":"672.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":187,"transaction_time":"2026-12-28T12:00:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":4,"merchant_name":"Daily Pantry","city":"Hyderabad","payment_mode":"SWIPE","amount":"209.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":186,"transaction_time":"2026-12-28T11:42:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":1,"merchant_name":"Cartlane","city":"Indore","payment_mode":"ONLINE","amount":"2346.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":185,"transaction_time":"2026-12-28T11:24:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":7,"merchant_name":"Metro Fuel","city":"Lucknow","payment_mode":"CHIP","amount":"1883.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":184,"transaction_time":"2026-12-28T11:06:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":4,"merchant_name":"Daily Pantry","city":"Jaipur","payment_mode":"CONTACTLESS","amount":"1420.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":183,"transaction_time":"2026-12-28T10:48:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":1,"merchant_name":"Cartlane","city":"Pune","payment_mode":"SWIPE","amount":"957.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":182,"transaction_time":"2026-12-28T10:30:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":7,"merchant_name":"Metro Fuel","city":"Bengaluru","payment_mode":"ONLINE","amount":"494.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":181,"transaction_time":"2026-12-28T10:12:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":4,"merchant_name":"Daily Pantry","city":"Chandigarh","payment_mode":"CHIP","amount":"2631.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":180,"transaction_time":"2026-12-28T09:54:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":1,"merchant_name":"Cartlane","city":"Mumbai","payment_mode":"CONTACTLESS","amount":"2168.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":179,"transaction_time":"2026-12-28T09:36:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":7,"merchant_name":"Metro Fuel","city":"Delhi","payment_mode":"SWIPE","amount":"1705.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":178,"transaction_time":"2026-12-28T09:18:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":4,"merchant_name":"Daily Pantry","city":"Amritsar","payment_mode":"ONLINE","amount":"1242.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":177,"transaction_time":"2026-12-28T09:00:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":1,"merchant_name":"Cartlane","city":"Hyderabad","payment_mode":"CHIP","amount":"779.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":176,"transaction_time":"2026-12-28T08:42:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":7,"merchant_name":"Metro Fuel","city":"Indore","payment_mode":"CONTACTLESS","amount":"316.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":175,"transaction_time":"2026-12-28T08:24:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":4,"merchant_name":"Daily Pantry","city":"Lucknow","payment_mode":"SWIPE","amount":"2453.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":174,"transaction_time":"2026-12-28T08:06:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":1,"merchant_name":"Cartlane","city":"Jaipur","payment_mode":"ONLINE","amount":"1990.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":173,"transaction_time":"2026-12-28T07:48:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":7,"merchant_name":"Metro Fuel","city":"Pune","payment_mode":"CHIP","amount":"1527.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":172,"transaction_time":"2026-12-28T07:30:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":4,"merchant_name":"Daily Pantry","city":"Bengaluru","payment_mode":"CONTACTLESS","amount":"1064.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":171,"transaction_time":"2026-12-28T07:12:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":1,"merchant_name":"Cartlane","city":"Chandigarh","payment_mode":"SWIPE","amount":"601.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":170,"transaction_time":"2026-12-28T06:54:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":7,"merchant_name":"Metro Fuel","city":"Mumbai","payment_mode":"ONLINE","amount":"2738.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":169,"transaction_time":"2026-12-28T06:36:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":4,"merchant_name":"Daily Pantry","city":"Delhi","payment_mode":"CHIP","amount":"2275.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":168,"transaction_time":"2026-12-28T06:18:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":1,"merchant_name":"Cartlane","city":"Amritsar","payment_mode":"CONTACTLESS","amount":"1812.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":167,"transaction_time":"2026-12-28T06:00:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":7,"merchant_name":"Metro Fuel","city":"Hyderabad","payment_mode":"SWIPE","amount":"1349.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":166,"transaction_time":"2026-12-27T19:00:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":6,"merchant_name":"Field Trips","city":"Mumbai","payment_mode":"ONLINE","amount":"22000.00","status":"SUCCESS","decline_reason":null,"alert_id":12,"risk_score":35,"severity":"MEDIUM","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"SPEND_SPIKE","label":"Spending spike","points":35,"evidence":"At least 4 times the 30-day average of INR 1554.18 across 17 approved payments."}]},{"transaction_id":165,"transaction_time":"2026-12-27T17:00:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":3,"merchant_name":"Green Basket","city":"Delhi","payment_mode":"CHIP","amount":"780.00","status":"FAILED","decline_reason":"SIMULATED_FAILURE","alert_id":11,"risk_score":10,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: simulated failure."}]},{"transaction_id":164,"transaction_time":"2026-12-27T16:12:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":10,"merchant_name":"Jetline Travel","city":"Amritsar","payment_mode":"CONTACTLESS","amount":"862.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":163,"transaction_time":"2026-12-27T15:54:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":6,"merchant_name":"Field Trips","city":"Hyderabad","payment_mode":"SWIPE","amount":"399.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":162,"transaction_time":"2026-12-27T15:36:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":3,"merchant_name":"Green Basket","city":"Indore","payment_mode":"ONLINE","amount":"2536.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":161,"transaction_time":"2026-12-27T15:18:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":10,"merchant_name":"Jetline Travel","city":"Lucknow","payment_mode":"CHIP","amount":"2073.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":160,"transaction_time":"2026-12-27T15:00:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":6,"merchant_name":"Field Trips","city":"Jaipur","payment_mode":"CONTACTLESS","amount":"1610.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":159,"transaction_time":"2026-12-27T14:42:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":3,"merchant_name":"Green Basket","city":"Pune","payment_mode":"SWIPE","amount":"1147.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":158,"transaction_time":"2026-12-27T14:24:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":10,"merchant_name":"Jetline Travel","city":"Bengaluru","payment_mode":"ONLINE","amount":"684.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":157,"transaction_time":"2026-12-27T14:06:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":6,"merchant_name":"Field Trips","city":"Chandigarh","payment_mode":"CHIP","amount":"221.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":156,"transaction_time":"2026-12-27T13:48:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":3,"merchant_name":"Green Basket","city":"Mumbai","payment_mode":"CONTACTLESS","amount":"2358.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":155,"transaction_time":"2026-12-27T13:30:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":10,"merchant_name":"Jetline Travel","city":"Delhi","payment_mode":"SWIPE","amount":"1895.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":154,"transaction_time":"2026-12-27T13:12:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":6,"merchant_name":"Field Trips","city":"Amritsar","payment_mode":"ONLINE","amount":"1432.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":153,"transaction_time":"2026-12-27T12:54:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":3,"merchant_name":"Green Basket","city":"Hyderabad","payment_mode":"CHIP","amount":"969.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":152,"transaction_time":"2026-12-27T12:36:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":10,"merchant_name":"Jetline Travel","city":"Indore","payment_mode":"CONTACTLESS","amount":"506.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":151,"transaction_time":"2026-12-27T12:18:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":6,"merchant_name":"Field Trips","city":"Lucknow","payment_mode":"SWIPE","amount":"2643.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":150,"transaction_time":"2026-12-27T12:00:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":3,"merchant_name":"Green Basket","city":"Jaipur","payment_mode":"ONLINE","amount":"2180.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":149,"transaction_time":"2026-12-27T11:42:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":10,"merchant_name":"Jetline Travel","city":"Pune","payment_mode":"CHIP","amount":"1717.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":148,"transaction_time":"2026-12-27T11:24:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":6,"merchant_name":"Field Trips","city":"Bengaluru","payment_mode":"CONTACTLESS","amount":"1254.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":147,"transaction_time":"2026-12-27T11:06:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":3,"merchant_name":"Green Basket","city":"Chandigarh","payment_mode":"SWIPE","amount":"791.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":146,"transaction_time":"2026-12-27T10:48:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":10,"merchant_name":"Jetline Travel","city":"Mumbai","payment_mode":"ONLINE","amount":"328.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":145,"transaction_time":"2026-12-27T10:30:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":6,"merchant_name":"Field Trips","city":"Delhi","payment_mode":"CHIP","amount":"2465.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":144,"transaction_time":"2026-12-27T10:12:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":3,"merchant_name":"Green Basket","city":"Amritsar","payment_mode":"CONTACTLESS","amount":"2002.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":143,"transaction_time":"2026-12-27T09:54:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":10,"merchant_name":"Jetline Travel","city":"Hyderabad","payment_mode":"SWIPE","amount":"1539.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":142,"transaction_time":"2026-12-27T09:36:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":6,"merchant_name":"Field Trips","city":"Indore","payment_mode":"ONLINE","amount":"1076.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":141,"transaction_time":"2026-12-27T09:18:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":3,"merchant_name":"Green Basket","city":"Lucknow","payment_mode":"CHIP","amount":"613.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":140,"transaction_time":"2026-12-27T09:00:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":10,"merchant_name":"Jetline Travel","city":"Jaipur","payment_mode":"CONTACTLESS","amount":"2750.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":139,"transaction_time":"2026-12-27T08:42:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":6,"merchant_name":"Field Trips","city":"Pune","payment_mode":"SWIPE","amount":"2287.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":138,"transaction_time":"2026-12-27T08:24:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":3,"merchant_name":"Green Basket","city":"Bengaluru","payment_mode":"ONLINE","amount":"1824.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":137,"transaction_time":"2026-12-27T08:06:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":10,"merchant_name":"Jetline Travel","city":"Chandigarh","payment_mode":"CHIP","amount":"1361.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":136,"transaction_time":"2026-12-27T07:48:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":6,"merchant_name":"Field Trips","city":"Mumbai","payment_mode":"CONTACTLESS","amount":"898.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":135,"transaction_time":"2026-12-27T07:30:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":3,"merchant_name":"Green Basket","city":"Delhi","payment_mode":"SWIPE","amount":"435.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":134,"transaction_time":"2026-12-27T07:12:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":10,"merchant_name":"Jetline Travel","city":"Amritsar","payment_mode":"ONLINE","amount":"2572.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":133,"transaction_time":"2026-12-27T06:54:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":6,"merchant_name":"Field Trips","city":"Hyderabad","payment_mode":"CHIP","amount":"2109.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":132,"transaction_time":"2026-12-27T06:36:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":3,"merchant_name":"Green Basket","city":"Indore","payment_mode":"CONTACTLESS","amount":"1646.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":131,"transaction_time":"2026-12-27T06:18:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":10,"merchant_name":"Jetline Travel","city":"Lucknow","payment_mode":"SWIPE","amount":"1183.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":130,"transaction_time":"2026-12-27T06:00:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":6,"merchant_name":"Field Trips","city":"Jaipur","payment_mode":"ONLINE","amount":"720.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":129,"transaction_time":"2026-12-26T17:00:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":3,"merchant_name":"Green Basket","city":"Delhi","payment_mode":"CHIP","amount":"780.00","status":"FAILED","decline_reason":"SIMULATED_FAILURE","alert_id":10,"risk_score":10,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: simulated failure."}]},{"transaction_id":128,"transaction_time":"2026-12-26T12:36:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Pune","payment_mode":"SWIPE","amount":"2477.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":127,"transaction_time":"2026-12-26T12:18:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":5,"merchant_name":"Roast House","city":"Bengaluru","payment_mode":"ONLINE","amount":"2014.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":126,"transaction_time":"2026-12-26T12:00:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":2,"merchant_name":"Pixel Depot","city":"Chandigarh","payment_mode":"CHIP","amount":"1551.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":125,"transaction_time":"2026-12-26T11:42:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Mumbai","payment_mode":"CONTACTLESS","amount":"1088.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":124,"transaction_time":"2026-12-26T11:24:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":5,"merchant_name":"Roast House","city":"Delhi","payment_mode":"SWIPE","amount":"625.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":123,"transaction_time":"2026-12-26T11:06:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":2,"merchant_name":"Pixel Depot","city":"Amritsar","payment_mode":"ONLINE","amount":"2762.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":122,"transaction_time":"2026-12-26T10:48:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Hyderabad","payment_mode":"CHIP","amount":"2299.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":121,"transaction_time":"2026-12-26T10:30:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":5,"merchant_name":"Roast House","city":"Indore","payment_mode":"CONTACTLESS","amount":"1836.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":120,"transaction_time":"2026-12-26T10:12:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":2,"merchant_name":"Pixel Depot","city":"Lucknow","payment_mode":"SWIPE","amount":"1373.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":119,"transaction_time":"2026-12-26T09:54:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Jaipur","payment_mode":"ONLINE","amount":"910.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":118,"transaction_time":"2026-12-26T09:36:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":5,"merchant_name":"Roast House","city":"Pune","payment_mode":"CHIP","amount":"447.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":117,"transaction_time":"2026-12-26T09:18:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":2,"merchant_name":"Pixel Depot","city":"Bengaluru","payment_mode":"CONTACTLESS","amount":"2584.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":116,"transaction_time":"2026-12-26T09:00:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Chandigarh","payment_mode":"SWIPE","amount":"2121.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":115,"transaction_time":"2026-12-26T08:42:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":5,"merchant_name":"Roast House","city":"Mumbai","payment_mode":"ONLINE","amount":"1658.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":114,"transaction_time":"2026-12-26T08:24:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":2,"merchant_name":"Pixel Depot","city":"Delhi","payment_mode":"CHIP","amount":"1195.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":113,"transaction_time":"2026-12-26T08:06:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Amritsar","payment_mode":"CONTACTLESS","amount":"732.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":112,"transaction_time":"2026-12-26T07:48:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":5,"merchant_name":"Roast House","city":"Hyderabad","payment_mode":"SWIPE","amount":"269.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":111,"transaction_time":"2026-12-26T07:30:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":2,"merchant_name":"Pixel Depot","city":"Indore","payment_mode":"ONLINE","amount":"2406.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":110,"transaction_time":"2026-12-26T07:12:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Lucknow","payment_mode":"CHIP","amount":"1943.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":109,"transaction_time":"2026-12-26T06:54:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":5,"merchant_name":"Roast House","city":"Jaipur","payment_mode":"CONTACTLESS","amount":"1480.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":108,"transaction_time":"2026-12-26T06:36:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":2,"merchant_name":"Pixel Depot","city":"Pune","payment_mode":"SWIPE","amount":"1017.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":107,"transaction_time":"2026-12-26T06:18:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Bengaluru","payment_mode":"ONLINE","amount":"554.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":106,"transaction_time":"2026-12-26T06:00:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":5,"merchant_name":"Roast House","city":"Chandigarh","payment_mode":"CHIP","amount":"2691.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":105,"transaction_time":"2026-12-25T19:00:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":6,"merchant_name":"Field Trips","city":"Mumbai","payment_mode":"ONLINE","amount":"20600.00","status":"SUCCESS","decline_reason":null,"alert_id":9,"risk_score":35,"severity":"MEDIUM","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"SPEND_SPIKE","label":"Spending spike","points":35,"evidence":"At least 4 times the 30-day average of INR 1672.73 across 11 approved payments."}]},{"transaction_id":104,"transaction_time":"2026-12-25T18:00:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":8,"merchant_name":"Nova Tickets","city":"Jaipur","payment_mode":"ONLINE","amount":"2100.00","status":"SUCCESS","decline_reason":null,"alert_id":8,"risk_score":25,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"MERCHANT_RISK","label":"High-risk merchant","points":25,"evidence":"Merchant is classified as high risk in the demo catalogue."}]},{"transaction_id":103,"transaction_time":"2026-12-25T17:00:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":3,"merchant_name":"Green Basket","city":"Delhi","payment_mode":"CHIP","amount":"780.00","status":"FAILED","decline_reason":"SIMULATED_FAILURE","alert_id":7,"risk_score":10,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: simulated failure."}]},{"transaction_id":102,"transaction_time":"2026-12-25T15:18:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":7,"merchant_name":"Metro Fuel","city":"Delhi","payment_mode":"SWIPE","amount":"815.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":101,"transaction_time":"2026-12-25T15:00:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":4,"merchant_name":"Daily Pantry","city":"Amritsar","payment_mode":"ONLINE","amount":"352.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":100,"transaction_time":"2026-12-25T14:42:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":1,"merchant_name":"Cartlane","city":"Hyderabad","payment_mode":"CHIP","amount":"2489.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":99,"transaction_time":"2026-12-25T14:24:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":7,"merchant_name":"Metro Fuel","city":"Indore","payment_mode":"CONTACTLESS","amount":"2026.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":98,"transaction_time":"2026-12-25T14:06:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":4,"merchant_name":"Daily Pantry","city":"Lucknow","payment_mode":"SWIPE","amount":"1563.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":97,"transaction_time":"2026-12-25T13:48:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":1,"merchant_name":"Cartlane","city":"Jaipur","payment_mode":"ONLINE","amount":"1100.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":96,"transaction_time":"2026-12-25T13:30:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":7,"merchant_name":"Metro Fuel","city":"Pune","payment_mode":"CHIP","amount":"637.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":95,"transaction_time":"2026-12-25T13:12:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":4,"merchant_name":"Daily Pantry","city":"Bengaluru","payment_mode":"CONTACTLESS","amount":"2774.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":94,"transaction_time":"2026-12-25T12:54:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":1,"merchant_name":"Cartlane","city":"Chandigarh","payment_mode":"SWIPE","amount":"2311.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":93,"transaction_time":"2026-12-25T12:36:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":7,"merchant_name":"Metro Fuel","city":"Mumbai","payment_mode":"ONLINE","amount":"1848.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":92,"transaction_time":"2026-12-25T12:18:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":4,"merchant_name":"Daily Pantry","city":"Delhi","payment_mode":"CHIP","amount":"1385.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":91,"transaction_time":"2026-12-25T12:00:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":1,"merchant_name":"Cartlane","city":"Amritsar","payment_mode":"CONTACTLESS","amount":"922.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":90,"transaction_time":"2026-12-25T11:42:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":7,"merchant_name":"Metro Fuel","city":"Hyderabad","payment_mode":"SWIPE","amount":"459.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":89,"transaction_time":"2026-12-25T11:24:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":4,"merchant_name":"Daily Pantry","city":"Indore","payment_mode":"ONLINE","amount":"2596.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":88,"transaction_time":"2026-12-25T11:06:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":1,"merchant_name":"Cartlane","city":"Lucknow","payment_mode":"CHIP","amount":"2133.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":87,"transaction_time":"2026-12-25T10:48:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":7,"merchant_name":"Metro Fuel","city":"Jaipur","payment_mode":"CONTACTLESS","amount":"1670.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":86,"transaction_time":"2026-12-25T10:30:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":4,"merchant_name":"Daily Pantry","city":"Pune","payment_mode":"SWIPE","amount":"1207.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":85,"transaction_time":"2026-12-25T10:12:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":1,"merchant_name":"Cartlane","city":"Bengaluru","payment_mode":"ONLINE","amount":"744.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":84,"transaction_time":"2026-12-25T09:54:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":7,"merchant_name":"Metro Fuel","city":"Chandigarh","payment_mode":"CHIP","amount":"281.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":83,"transaction_time":"2026-12-25T09:36:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":4,"merchant_name":"Daily Pantry","city":"Mumbai","payment_mode":"CONTACTLESS","amount":"2418.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":82,"transaction_time":"2026-12-25T09:18:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":1,"merchant_name":"Cartlane","city":"Delhi","payment_mode":"SWIPE","amount":"1955.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":81,"transaction_time":"2026-12-25T09:00:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":7,"merchant_name":"Metro Fuel","city":"Amritsar","payment_mode":"ONLINE","amount":"1492.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":80,"transaction_time":"2026-12-25T08:42:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":4,"merchant_name":"Daily Pantry","city":"Hyderabad","payment_mode":"CHIP","amount":"1029.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":79,"transaction_time":"2026-12-25T08:24:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":1,"merchant_name":"Cartlane","city":"Indore","payment_mode":"CONTACTLESS","amount":"566.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":78,"transaction_time":"2026-12-25T08:06:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":7,"merchant_name":"Metro Fuel","city":"Lucknow","payment_mode":"SWIPE","amount":"2703.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":77,"transaction_time":"2026-12-25T07:48:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":4,"merchant_name":"Daily Pantry","city":"Jaipur","payment_mode":"ONLINE","amount":"2240.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":76,"transaction_time":"2026-12-25T07:30:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":1,"merchant_name":"Cartlane","city":"Pune","payment_mode":"CHIP","amount":"1777.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":75,"transaction_time":"2026-12-25T07:12:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":7,"merchant_name":"Metro Fuel","city":"Bengaluru","payment_mode":"CONTACTLESS","amount":"1314.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":74,"transaction_time":"2026-12-25T06:54:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":4,"merchant_name":"Daily Pantry","city":"Chandigarh","payment_mode":"SWIPE","amount":"851.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":73,"transaction_time":"2026-12-25T06:36:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":1,"merchant_name":"Cartlane","city":"Mumbai","payment_mode":"ONLINE","amount":"388.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":72,"transaction_time":"2026-12-25T06:18:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":7,"merchant_name":"Metro Fuel","city":"Delhi","payment_mode":"CHIP","amount":"2525.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":71,"transaction_time":"2026-12-25T06:00:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":4,"merchant_name":"Daily Pantry","city":"Amritsar","payment_mode":"CONTACTLESS","amount":"2062.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":70,"transaction_time":"2026-12-24T18:00:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":8,"merchant_name":"Nova Tickets","city":"Jaipur","payment_mode":"ONLINE","amount":"2100.00","status":"SUCCESS","decline_reason":null,"alert_id":6,"risk_score":25,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"MERCHANT_RISK","label":"High-risk merchant","points":25,"evidence":"Merchant is classified as high risk in the demo catalogue."}]},{"transaction_id":69,"transaction_time":"2026-12-24T17:00:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":3,"merchant_name":"Green Basket","city":"Delhi","payment_mode":"CHIP","amount":"780.00","status":"FAILED","decline_reason":"SIMULATED_FAILURE","alert_id":5,"risk_score":10,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: simulated failure."}]},{"transaction_id":68,"transaction_time":"2026-12-24T12:00:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":10,"merchant_name":"Jetline Travel","city":"Lucknow","payment_mode":"SWIPE","amount":"293.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":67,"transaction_time":"2026-12-24T11:42:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":6,"merchant_name":"Field Trips","city":"Jaipur","payment_mode":"ONLINE","amount":"2430.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":66,"transaction_time":"2026-12-24T11:24:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":3,"merchant_name":"Green Basket","city":"Pune","payment_mode":"CHIP","amount":"1967.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":65,"transaction_time":"2026-12-24T11:06:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":10,"merchant_name":"Jetline Travel","city":"Bengaluru","payment_mode":"CONTACTLESS","amount":"1504.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":64,"transaction_time":"2026-12-24T10:48:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":6,"merchant_name":"Field Trips","city":"Chandigarh","payment_mode":"SWIPE","amount":"1041.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":63,"transaction_time":"2026-12-24T10:30:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":3,"merchant_name":"Green Basket","city":"Mumbai","payment_mode":"ONLINE","amount":"578.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":62,"transaction_time":"2026-12-24T10:12:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":10,"merchant_name":"Jetline Travel","city":"Delhi","payment_mode":"CHIP","amount":"2715.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":61,"transaction_time":"2026-12-24T09:54:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":6,"merchant_name":"Field Trips","city":"Amritsar","payment_mode":"CONTACTLESS","amount":"2252.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":60,"transaction_time":"2026-12-24T09:36:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":3,"merchant_name":"Green Basket","city":"Hyderabad","payment_mode":"SWIPE","amount":"1789.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":59,"transaction_time":"2026-12-24T09:18:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":10,"merchant_name":"Jetline Travel","city":"Indore","payment_mode":"ONLINE","amount":"1326.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":58,"transaction_time":"2026-12-24T09:00:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":6,"merchant_name":"Field Trips","city":"Lucknow","payment_mode":"CHIP","amount":"863.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":57,"transaction_time":"2026-12-24T08:42:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":3,"merchant_name":"Green Basket","city":"Jaipur","payment_mode":"CONTACTLESS","amount":"400.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":56,"transaction_time":"2026-12-24T08:24:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":10,"merchant_name":"Jetline Travel","city":"Pune","payment_mode":"SWIPE","amount":"2537.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":55,"transaction_time":"2026-12-24T08:06:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":6,"merchant_name":"Field Trips","city":"Bengaluru","payment_mode":"ONLINE","amount":"2074.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":54,"transaction_time":"2026-12-24T07:48:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":3,"merchant_name":"Green Basket","city":"Chandigarh","payment_mode":"CHIP","amount":"1611.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":53,"transaction_time":"2026-12-24T07:30:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":10,"merchant_name":"Jetline Travel","city":"Mumbai","payment_mode":"CONTACTLESS","amount":"1148.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":52,"transaction_time":"2026-12-24T07:12:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":6,"merchant_name":"Field Trips","city":"Delhi","payment_mode":"SWIPE","amount":"685.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":51,"transaction_time":"2026-12-24T06:54:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":3,"merchant_name":"Green Basket","city":"Amritsar","payment_mode":"ONLINE","amount":"222.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":50,"transaction_time":"2026-12-24T06:36:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":10,"merchant_name":"Jetline Travel","city":"Hyderabad","payment_mode":"CHIP","amount":"2359.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":49,"transaction_time":"2026-12-24T06:18:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":6,"merchant_name":"Field Trips","city":"Indore","payment_mode":"CONTACTLESS","amount":"1896.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":48,"transaction_time":"2026-12-24T06:00:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":3,"merchant_name":"Green Basket","city":"Lucknow","payment_mode":"SWIPE","amount":"1433.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":47,"transaction_time":"2026-12-23T19:00:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":6,"merchant_name":"Field Trips","city":"Mumbai","payment_mode":"ONLINE","amount":"19200.00","status":"SUCCESS","decline_reason":null,"alert_id":4,"risk_score":35,"severity":"MEDIUM","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"SPEND_SPIKE","label":"Spending spike","points":35,"evidence":"At least 4 times the 30-day average of INR 1451.00 across 4 approved payments."}]},{"transaction_id":46,"transaction_time":"2026-12-23T17:00:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":3,"merchant_name":"Green Basket","city":"Delhi","payment_mode":"CHIP","amount":"780.00","status":"FAILED","decline_reason":"SIMULATED_FAILURE","alert_id":3,"risk_score":10,"severity":"LOW","review_status":"OPEN","note":null,"reviewed_at":null,"signals":[{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: simulated failure."}]},{"transaction_id":45,"transaction_time":"2026-12-23T13:12:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":2,"merchant_name":"Pixel Depot","city":"Indore","payment_mode":"ONLINE","amount":"1516.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":44,"transaction_time":"2026-12-23T12:54:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Lucknow","payment_mode":"CHIP","amount":"1053.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":43,"transaction_time":"2026-12-23T12:36:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":5,"merchant_name":"Roast House","city":"Jaipur","payment_mode":"CONTACTLESS","amount":"590.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":42,"transaction_time":"2026-12-23T12:18:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":2,"merchant_name":"Pixel Depot","city":"Pune","payment_mode":"SWIPE","amount":"2727.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":41,"transaction_time":"2026-12-23T12:00:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Bengaluru","payment_mode":"ONLINE","amount":"2264.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":40,"transaction_time":"2026-12-23T11:42:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":5,"merchant_name":"Roast House","city":"Chandigarh","payment_mode":"CHIP","amount":"1801.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":39,"transaction_time":"2026-12-23T11:24:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":2,"merchant_name":"Pixel Depot","city":"Mumbai","payment_mode":"CONTACTLESS","amount":"1338.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":38,"transaction_time":"2026-12-23T11:06:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Delhi","payment_mode":"SWIPE","amount":"875.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":37,"transaction_time":"2026-12-23T10:48:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":5,"merchant_name":"Roast House","city":"Amritsar","payment_mode":"ONLINE","amount":"412.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":36,"transaction_time":"2026-12-23T10:30:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":2,"merchant_name":"Pixel Depot","city":"Hyderabad","payment_mode":"CHIP","amount":"2549.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":35,"transaction_time":"2026-12-23T10:12:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Indore","payment_mode":"CONTACTLESS","amount":"2086.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":34,"transaction_time":"2026-12-23T09:54:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":5,"merchant_name":"Roast House","city":"Lucknow","payment_mode":"SWIPE","amount":"1623.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":33,"transaction_time":"2026-12-23T09:36:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":2,"merchant_name":"Pixel Depot","city":"Jaipur","payment_mode":"ONLINE","amount":"1160.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":32,"transaction_time":"2026-12-23T09:18:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Pune","payment_mode":"CHIP","amount":"697.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":31,"transaction_time":"2026-12-23T09:00:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":5,"merchant_name":"Roast House","city":"Bengaluru","payment_mode":"CONTACTLESS","amount":"234.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":30,"transaction_time":"2026-12-23T08:42:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":2,"merchant_name":"Pixel Depot","city":"Chandigarh","payment_mode":"SWIPE","amount":"2371.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":29,"transaction_time":"2026-12-23T08:24:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Mumbai","payment_mode":"ONLINE","amount":"1908.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":28,"transaction_time":"2026-12-23T08:06:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":5,"merchant_name":"Roast House","city":"Delhi","payment_mode":"CHIP","amount":"1445.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":27,"transaction_time":"2026-12-23T07:48:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":2,"merchant_name":"Pixel Depot","city":"Amritsar","payment_mode":"CONTACTLESS","amount":"982.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":26,"transaction_time":"2026-12-23T07:30:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Hyderabad","payment_mode":"SWIPE","amount":"519.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":25,"transaction_time":"2026-12-23T07:12:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":5,"merchant_name":"Roast House","city":"Indore","payment_mode":"ONLINE","amount":"2656.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":24,"transaction_time":"2026-12-23T06:54:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":2,"merchant_name":"Pixel Depot","city":"Lucknow","payment_mode":"CHIP","amount":"2193.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":23,"transaction_time":"2026-12-23T06:36:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":9,"merchant_name":"Care Pharmacy","city":"Jaipur","payment_mode":"CONTACTLESS","amount":"1730.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":22,"transaction_time":"2026-12-23T06:18:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":5,"merchant_name":"Roast House","city":"Pune","payment_mode":"SWIPE","amount":"1267.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":21,"transaction_time":"2026-12-23T06:00:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":2,"merchant_name":"Pixel Depot","city":"Bengaluru","payment_mode":"ONLINE","amount":"804.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":20,"transaction_time":"2026-12-22T18:00:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":8,"merchant_name":"Nova Tickets","city":"Jaipur","payment_mode":"ONLINE","amount":"2100.00","status":"SUCCESS","decline_reason":null,"alert_id":2,"risk_score":25,"severity":"LOW","review_status":"FRAUD","note":"Customer reported an unrecognised booking in the demo.","reviewed_at":"2026-12-29T20:47:12Z","signals":[{"rule_code":"MERCHANT_RISK","label":"High-risk merchant","points":25,"evidence":"Merchant is classified as high risk in the demo catalogue."}]},{"transaction_id":19,"transaction_time":"2026-12-22T17:00:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":3,"merchant_name":"Green Basket","city":"Delhi","payment_mode":"CHIP","amount":"780.00","status":"FAILED","decline_reason":"SIMULATED_FAILURE","alert_id":1,"risk_score":10,"severity":"LOW","review_status":"CLEARED","note":"Customer confirmed a failed attempt in the demo.","reviewed_at":"2026-12-29T20:47:12Z","signals":[{"rule_code":"DECLINED","label":"Payment declined","points":10,"evidence":"Decline reason: simulated failure."}]},{"transaction_id":18,"transaction_time":"2026-12-22T11:06:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":7,"merchant_name":"Metro Fuel","city":"Indore","payment_mode":"ONLINE","amount":"246.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":17,"transaction_time":"2026-12-22T10:48:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":4,"merchant_name":"Daily Pantry","city":"Lucknow","payment_mode":"CHIP","amount":"2383.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":16,"transaction_time":"2026-12-22T10:30:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":1,"merchant_name":"Cartlane","city":"Jaipur","payment_mode":"CONTACTLESS","amount":"1920.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":15,"transaction_time":"2026-12-22T10:12:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":7,"merchant_name":"Metro Fuel","city":"Pune","payment_mode":"SWIPE","amount":"1457.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":14,"transaction_time":"2026-12-22T09:54:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":4,"merchant_name":"Daily Pantry","city":"Bengaluru","payment_mode":"ONLINE","amount":"994.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":13,"transaction_time":"2026-12-22T09:36:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":1,"merchant_name":"Cartlane","city":"Chandigarh","payment_mode":"CHIP","amount":"531.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":12,"transaction_time":"2026-12-22T09:18:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":7,"merchant_name":"Metro Fuel","city":"Mumbai","payment_mode":"CONTACTLESS","amount":"2668.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":11,"transaction_time":"2026-12-22T09:00:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":4,"merchant_name":"Daily Pantry","city":"Delhi","payment_mode":"SWIPE","amount":"2205.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":10,"transaction_time":"2026-12-22T08:42:00Z","card_id":10,"last4":"6991","customer_id":10,"first_name":"Simran","last_name":"Kaur","merchant_id":1,"merchant_name":"Cartlane","city":"Amritsar","payment_mode":"ONLINE","amount":"1742.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":9,"transaction_time":"2026-12-22T08:24:00Z","card_id":9,"last4":"4484","customer_id":9,"first_name":"Karan","last_name":"Malhotra","merchant_id":7,"merchant_name":"Metro Fuel","city":"Hyderabad","payment_mode":"CHIP","amount":"1279.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":8,"transaction_time":"2026-12-22T08:06:00Z","card_id":8,"last4":"1977","customer_id":8,"first_name":"Neha","last_name":"Joshi","merchant_id":4,"merchant_name":"Daily Pantry","city":"Indore","payment_mode":"CONTACTLESS","amount":"816.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":7,"transaction_time":"2026-12-22T07:48:00Z","card_id":7,"last4":"9470","customer_id":7,"first_name":"Vikas","last_name":"Arora","merchant_id":1,"merchant_name":"Cartlane","city":"Lucknow","payment_mode":"SWIPE","amount":"353.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":6,"transaction_time":"2026-12-22T07:30:00Z","card_id":6,"last4":"6963","customer_id":6,"first_name":"Anjali","last_name":"Kapoor","merchant_id":7,"merchant_name":"Metro Fuel","city":"Jaipur","payment_mode":"ONLINE","amount":"2490.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":5,"transaction_time":"2026-12-22T07:12:00Z","card_id":5,"last4":"4456","customer_id":5,"first_name":"Rohit","last_name":"Mehta","merchant_id":4,"merchant_name":"Daily Pantry","city":"Pune","payment_mode":"CHIP","amount":"2027.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":4,"transaction_time":"2026-12-22T06:54:00Z","card_id":4,"last4":"1949","customer_id":4,"first_name":"Sneha","last_name":"Gupta","merchant_id":1,"merchant_name":"Cartlane","city":"Bengaluru","payment_mode":"CONTACTLESS","amount":"1564.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":3,"transaction_time":"2026-12-22T06:36:00Z","card_id":3,"last4":"9442","customer_id":3,"first_name":"Aman","last_name":"Singh","merchant_id":7,"merchant_name":"Metro Fuel","city":"Chandigarh","payment_mode":"SWIPE","amount":"1101.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":2,"transaction_time":"2026-12-22T06:18:00Z","card_id":2,"last4":"6935","customer_id":2,"first_name":"Priya","last_name":"Verma","merchant_id":4,"merchant_name":"Daily Pantry","city":"Mumbai","payment_mode":"ONLINE","amount":"638.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]},{"transaction_id":1,"transaction_time":"2026-12-22T06:00:00Z","card_id":1,"last4":"4428","customer_id":1,"first_name":"Rahul","last_name":"Sharma","merchant_id":1,"merchant_name":"Cartlane","city":"Delhi","payment_mode":"CHIP","amount":"175.00","status":"SUCCESS","decline_reason":null,"alert_id":null,"risk_score":null,"severity":null,"review_status":null,"note":null,"reviewed_at":null,"signals":[]}],"merchants":[{"merchant_id":1,"merchant_name":"Cartlane","category_name":"Online shopping","risk_level":"LOW"},{"merchant_id":2,"merchant_name":"Pixel Depot","category_name":"Electronics","risk_level":"MEDIUM"},{"merchant_id":3,"merchant_name":"Green Basket","category_name":"Grocery","risk_level":"LOW"},{"merchant_id":4,"merchant_name":"Daily Pantry","category_name":"Grocery","risk_level":"LOW"},{"merchant_id":5,"merchant_name":"Roast House","category_name":"Restaurant","risk_level":"LOW"},{"merchant_id":6,"merchant_name":"Field Trips","category_name":"Travel","risk_level":"MEDIUM"},{"merchant_id":7,"merchant_name":"Metro Fuel","category_name":"Fuel","risk_level":"LOW"},{"merchant_id":8,"merchant_name":"Nova Tickets","category_name":"Entertainment","risk_level":"HIGH"},{"merchant_id":9,"merchant_name":"Care Pharmacy","category_name":"Healthcare","risk_level":"LOW"},{"merchant_id":10,"merchant_name":"Jetline Travel","category_name":"Travel","risk_level":"MEDIUM"}],"cards":[{"customer_id":1,"first_name":"Rahul","last_name":"Sharma","card_id":1,"last4":"4428","credit_limit":"210000.00","available_limit":"183490.00","card_status":"ACTIVE"},{"customer_id":2,"first_name":"Priya","last_name":"Verma","card_id":2,"last4":"6935","credit_limit":"220000.00","available_limit":"191635.00","card_status":"ACTIVE"},{"customer_id":3,"first_name":"Aman","last_name":"Singh","card_id":3,"last4":"9442","credit_limit":"230000.00","available_limit":"184872.00","card_status":"ACTIVE"},{"customer_id":4,"first_name":"Sneha","last_name":"Gupta","card_id":4,"last4":"1949","credit_limit":"240000.00","available_limit":"210634.00","card_status":"ACTIVE"},{"customer_id":5,"first_name":"Rohit","last_name":"Mehta","card_id":5,"last4":"4456","credit_limit":"250000.00","available_limit":"199037.00","card_status":"ACTIVE"},{"customer_id":6,"first_name":"Anjali","last_name":"Kapoor","card_id":6,"last4":"6963","credit_limit":"260000.00","available_limit":"117960.00","card_status":"ACTIVE"},{"customer_id":7,"first_name":"Vikas","last_name":"Arora","card_id":7,"last4":"9470","credit_limit":"270000.00","available_limit":"217243.00","card_status":"ACTIVE"},{"customer_id":8,"first_name":"Neha","last_name":"Joshi","card_id":8,"last4":"1977","credit_limit":"280000.00","available_limit":"249502.00","card_status":"ACTIVE"},{"customer_id":9,"first_name":"Karan","last_name":"Malhotra","card_id":9,"last4":"4484","credit_limit":"290000.00","available_limit":"142607.00","card_status":"ACTIVE"},{"customer_id":10,"first_name":"Simran","last_name":"Kaur","card_id":10,"last4":"6991","credit_limit":"300000.00","available_limit":"275474.00","card_status":"ACTIVE"},{"customer_id":1,"first_name":"Rahul","last_name":"Sharma","card_id":11,"last4":"8136","credit_limit":"25000.00","available_limit":"25000.00","card_status":"BLOCKED"}],"rules":[{"rule_code":"HIGH_VALUE","label":"High value","points":55},{"rule_code":"FAILURE_BURST","label":"Repeated declines","points":45},{"rule_code":"SPEND_SPIKE","label":"Spending spike","points":35},{"rule_code":"VELOCITY","label":"Rapid activity","points":35},{"rule_code":"MERCHANT_RISK","label":"High-risk merchant","points":25},{"rule_code":"DECLINED","label":"Payment declined","points":10}]};
+"use strict";
+const $ = (id) => document.getElementById(id);
+const offline = Boolean(window.CARDWATCH_SAMPLE);
+const escapeText = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
+const paths = {
+  inbox: "M3 13l3-9h12l3 9v7H3z M3 13h5l2 3h4l2-3h5",
+  card: "M3 5h18v14H3z M3 10h18 M7 15h3",
+  sliders: "M3 6h5m4 0h9M3 12h11m4 0h3M3 18h4m4 0h10M8 4h4v4H8zM14 10h4v4h-4zM7 16h4v4H7z",
+  plus: "M12 5v14M5 12h14",
+  x: "M6 6l12 12M6 18L18 6",
+  download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+  search: "M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0",
+  left: "M14 6l-6 6 6 6",
+  right: "M10 6l6 6-6 6",
+  alert: "M12 3 2 20h20L12 3z M12 9v4m0 3v.2",
+  shield: "M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6",
+  wallet: "M4 6h16v14H4V5l13-3v4M20 11h-6v4h6",
+  arrow: "M4 12h16m-6-6 6 6-6 6",
+};
+function icon(name) {
+  return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="${paths[name]}"/></svg>`;
+}
+document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
+const ruleText = {
+  HIGH_VALUE: "Attempt above ₹1,00,000. The threshold is strict.",
+  VELOCITY: "Four or more attempts on one card in five minutes, including this payment.",
+  DECLINED: "Any declined payment, including a simulated failure or insufficient credit.",
+  FAILURE_BURST: "The third or later decline on the same card in ten minutes.",
+  SPEND_SPIKE:
+    "At least ₹5,000 and at least 4× the mean of three or more approved payments in the previous 30 days.",
+  MERCHANT_RISK: "The synthetic merchant directory marks the merchant as high risk.",
+};
+let data,
+  selected,
+  filtered = [],
+  tab = "queue",
+  state = "Open",
+  sort = "risk_score";
+let descending = true,
+  page = 0,
+  timer,
+  pendingKey,
+  ruleFilter = "";
+const perPage = 8;
+const nameOf = (t) => t.first_name + " " + t.last_name;
+const dateOf = (date) =>
+  new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const timeOf = (t) => t.transaction_time.slice(11, 16);
+const ref = (n) => "#" + String(n).padStart(4, "0");
+const money = (n) =>
+  "₹" +
+  Number(n).toLocaleString("en-IN", {
+    minimumFractionDigits: Number(n) % 1 ? 2 : 0,
+    maximumFractionDigits: 2,
+  });
+const total = (items) =>
+  items.reduce((sum, t) => sum + Math.round(Number(t.amount) * 100), 0) / 100;
+const isOpen = (t) => t.review_status === "OPEN";
+const isHigh = (t) => isOpen(t) && t.severity === "HIGH";
+const success = (t) => t.status === "SUCCESS";
+const severity = (t) => (t.severity || "").toLowerCase();
+const reviewLabel = (t) =>
+  ({ OPEN: "Open", FRAUD: "Confirmed fraud", CLEARED: "Cleared" })[t.review_status] || "No alert";
+const notify = (text) => {
+  clearTimeout(timer);
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  timer = setTimeout(() => ($("toast").hidden = true), 4300);
+};
+
+async function request(url, body) {
+  let response;
+  try {
+    response = await fetch(
+      url,
+      body
+        ? {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          }
+        : {},
+    );
+  } catch {
+    throw Error("Could not reach the local API. Check that the app is running.");
+  }
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw Error(
+      typeof err.detail === "string" ? err.detail : "Please check the form and try again.",
+    );
+  }
+  return response.json();
+}
+
+function spark(values, accent, id, days) {
+  const max = Math.max(1, ...values);
+  const points = values.map((v, i) => [
+    2 + (i * 96) / Math.max(1, values.length - 1),
+    32 - (28 * v) / max,
+  ]);
+  const line = points.map((p) => p.join(",")).join(" ");
+  const last = points.at(-1);
+  if (!last) return "";
+  return `<svg class="spark" viewBox="0 0 101 38" aria-label="Daily totals" role="img">
+    <title>${values.map((v, i) => dateOf(days[i]) + ": " + v).join(" · ")}</title>
+    <defs><linearGradient id="s${id}" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="${accent}" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+    </linearGradient></defs>
+    <polygon points="2,37 ${line} ${last[0]},37" fill="url(#s${id})"/>
+    <polyline points="${line}" fill="none" stroke="${accent}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="2.5" fill="${accent}"/></svg>`;
+}
+function metrics() {
+  const events = data.events;
+  const days = [...new Set(events.map((t) => t.transaction_time.slice(0, 10)))].sort();
+  const lastDays = days.slice(-7);
+  const groups = lastDays.map((day) => events.filter((t) => t.transaction_time.startsWith(day)));
+  const open = events.filter(isOpen),
+    high = open.filter(isHigh),
+    approved = events.filter(success);
+  const firstYear = days[0]?.slice(0, 4),
+    lastYear = days.at(-1)?.slice(0, 4);
+  const dateRange = days.length
+    ? dateOf(days[0]) +
+      (firstYear !== lastYear ? " " + firstYear : "") +
+      " – " +
+      dateOf(days.at(-1)) +
+      " " +
+      lastYear
+    : "No activity";
+  $("period").textContent =
+    dateRange +
+    "  ·  " +
+    (offline ? "Offline sample · Reviews reset on reload" : "Synthetic data · UTC");
+  const tiles = [
+    [
+      "card",
+      "Transactions",
+      events.length,
+      approved.length + " approved · " + (events.length - approved.length) + " declined",
+      "#436abd",
+      (a) => a.length,
+    ],
+    [
+      "wallet",
+      "Approved spend",
+      money(total(approved)),
+      "Excludes declines",
+      "#068d7c",
+      (a) => total(a.filter(success)),
+    ],
+    [
+      "inbox",
+      "Open alerts",
+      open.length,
+      events.filter((t) => t.alert_id && !isOpen(t)).length + " reviewed",
+      "#ae680e",
+      (a) => a.filter(isOpen).length,
+    ],
+    [
+      "alert",
+      "High priority",
+      high.length,
+      "Open · 50+ points",
+      "#cd514b",
+      (a) => a.filter(isHigh).length,
+    ],
+  ];
+  $("metrics").innerHTML = tiles
+    .map(
+      ([symbol, label, value, hint, color, measure], i) => `
+    <article class="metric" style="--accent:${color}">
+      <div class="metricLabel"><i>${icon(symbol)}</i>${label}</div>
+      <div class="between"><strong>${value}</strong>${spark(groups.map(measure), color, i, lastDays)}</div>
+      <small>${hint}</small>
+    </article>`,
+    )
+    .join("");
+}
+function updatePage() {
+  $("heading").textContent = {
+    queue: "Fraud review",
+    events: "Transactions",
+    rules: "Detection rules",
+  }[tab];
+  document
+    .querySelectorAll("[data-tab]")
+    .forEach((b) => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
+  $("rules").hidden = tab !== "rules";
+  $("workspace").hidden = tab === "rules";
+  $("export").hidden = tab === "rules";
+  $("simulate").hidden = offline;
+  $("mode").textContent = offline ? "Offline demo" : "Local demo";
+  metrics();
+  if (tab === "rules") {
+    $("rules").innerHTML =
+      data.rules
+        .map(
+          (r) => `<div class="rule"><h3>${escapeText(r.label)}</h3>
+      <p>${ruleText[r.rule_code] || ""}</p><b>+${r.points} pts</b>
+      <button data-rule="${escapeText(r.rule_code)}">${data.events.filter((t) => t.signals.some((s) => s.rule_code === r.rule_code)).length} hits →</button>
+    </div>`,
+        )
+        .join("") +
+      `<div class="decision"><h3>How to read a score</h3><p>Add the matched points, capped at 100. Low is 1–29, medium is 30–49 and high is 50–100. Scores prioritise review and are not probabilities. An alert does not automatically decline a payment.</p></div>`;
+    return;
+  }
+  const states = tab === "queue" ? ["Open", "Reviewed", "All"] : ["All", "Approved", "Declined"];
+  $("states").innerHTML = states
+    .map(
+      (s) =>
+        `<button aria-pressed="${s === state}" data-state="${s}">${s}${s === "Open" ? `<span>${data.events.filter(isOpen).length}</span>` : ""}</button>`,
+    )
+    .join("");
+  renderList();
+}
+function switchTab(next, focusId) {
+  tab = next;
+  state = tab === "queue" ? "Open" : "All";
+  sort = tab === "queue" ? "risk_score" : "transaction_id";
+  ruleFilter = "";
+  $("risk").value = "";
+  $("query").value = "";
+  selected = data.events.find((t) => t.transaction_id === focusId);
+  descending = true;
+  page = 0;
+  updatePage();
+}
+function matches(t) {
+  if (tab === "queue" && !t.alert_id) return false;
+  if ((state === "Open" && !isOpen(t)) || (state === "Reviewed" && isOpen(t))) return false;
+  if ((state === "Approved" && !success(t)) || (state === "Declined" && success(t))) return false;
+  if ($("risk").value && t.severity !== $("risk").value) return false;
+  if (ruleFilter && !t.signals.some((s) => s.rule_code === ruleFilter)) return false;
+  const haystack = [
+    t.merchant_name,
+    nameOf(t),
+    t.last4,
+    t.city,
+    ref(t.transaction_id),
+    t.alert_id ? ref(t.alert_id) : "",
+    ...t.signals.map((s) => s.label),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes($("query").value.trim().toLowerCase());
+}
+const colors = [
+  ["#dbe9ff", "#275ba1"],
+  ["#e9e3fa", "#6546a0"],
+  ["#d8eee2", "#26734e"],
+  ["#fae8dc", "#9d4f25"],
+  ["#e1edf2", "#335d79"],
+];
+function makeRow(t) {
+  const palette = colors[t.merchant_id % colors.length];
+  const monogram = t.merchant_name
+    .split(" ")
+    .map((p) => p[0])
+    .join("")
+    .slice(0, 2);
+  const label =
+    tab === "events"
+      ? success(t)
+        ? "Approved"
+        : "Declined"
+      : isOpen(t)
+        ? "•••• " + t.last4
+        : reviewLabel(t);
+  return `<button class="grid row" aria-pressed="${selected === t}" data-id="${t.transaction_id}">
+    <span class="merchant"><span class="avatar" aria-hidden="true" style="background:${palette[0]};color:${palette[1]}">${escapeText(monogram)}</span>
+      <span><b>${escapeText(t.merchant_name)}</b><small>${escapeText(label)}</small></span></span>
+    <span class="number">${money(t.amount)}<small>${tab === "events" ? "•••• " + t.last4 : success(t) ? "Approved" : "Declined"}</small></span>
+    <span class="risk ${severity(t)}" title="${t.severity || "No alert"}"><b>${t.risk_score || "–"}</b><i style="--score:${t.risk_score || 0}%"></i></span>
+    <span class="clock">${timeOf(t)}<small>${dateOf(t.transaction_time)}</small></span>
+  </button>`;
+}
+function renderList() {
+  filtered = data.events.filter(matches).sort((a, b) => {
+    const result =
+      sort === "transaction_id"
+        ? a.transaction_time.localeCompare(b.transaction_time)
+        : Number(a[sort]) - Number(b[sort]);
+    return (result || a.transaction_id - b.transaction_id) * (descending ? -1 : 1);
+  });
+  const start = page * perPage,
+    visible = filtered.slice(start, start + perPage);
+  if (!visible.includes(selected)) selected = visible[0];
+  document.querySelectorAll("[data-sort]").forEach((el) => {
+    const field = el.dataset.sort;
+    el.classList.toggle("active", field === sort);
+    el.textContent =
+      { amount: "Amount", risk_score: "Risk", transaction_id: "Time (UTC)" }[field] +
+      (sort === field ? (descending ? " ↓" : " ↑") : "");
+  });
+  const filterBadge = ruleFilter
+    ? `<div class="filters"><b>${escapeText(data.rules.find((r) => r.rule_code === ruleFilter).label)}</b><button id="clearRule">Clear filter ×</button></div>`
+    : "";
+  $("rows").innerHTML =
+    filterBadge +
+    (visible.length ? visible.map(makeRow).join("") : '<p class="empty">No matching payments</p>');
+  $("page").textContent = filtered.length
+    ? `${start + 1}–${start + visible.length} of ${filtered.length} ${tab === "queue" ? "alerts" : "payments"}`
+    : "0 results";
+  $("prev").disabled = page === 0;
+  $("next").disabled = start + perPage >= filtered.length;
+  $("export").disabled = !filtered.length;
+  showDetails();
+}
+function showDetails() {
+  const t = selected;
+  if (!t) {
+    $("detail").innerHTML = '<p class="empty">Select a payment to inspect its details.</p>';
+    return;
+  }
+  const info = [
+    ["Cardholder", nameOf(t)],
+    ["Card", "•••• " + t.last4],
+    ["Location", t.city],
+    ["Payment mode", t.payment_mode[0] + t.payment_mode.slice(1).toLowerCase()],
+    [
+      "Transaction",
+      ref(t.transaction_id) + " · " + dateOf(t.transaction_time) + ", " + timeOf(t) + " UTC",
+    ],
+  ];
+  const evidence = t.signals
+    .map(
+      (s) => `<div class="factor"><b>+${s.points}</b><strong>${escapeText(s.label)}</strong>
+    <p>${escapeText(s.evidence)}</p></div>`,
+    )
+    .join("");
+  const sum = t.signals.reduce((a, s) => a + s.points, 0);
+  $("detail").innerHTML = `
+    <div class="detailHead"><h2>${t.alert_id ? "Alert " + ref(t.alert_id) : "Payment " + ref(t.transaction_id)}</h2>
+      <span class="pill ${isOpen(t) ? "open" : t.review_status === "FRAUD" ? "bad" : "ok"}">${reviewLabel(t)}</span></div>
+    <div class="summary">
+      <div class="between"><strong class="bigAmount">${money(t.amount)}</strong>
+        <span class="pill ${success(t) ? "ok" : "bad"}">${success(t) ? "Approved" : "Declined"}</span></div>
+      <h3>${escapeText(t.merchant_name)}</h3>
+      <dl class="meta">${info.map(([k, v]) => `<dt>${k}</dt><dd>${escapeText(v)}</dd>`).join("")}</dl>
+    </div>
+    <div class="evidence"><div class="between"><h3>Risk factors</h3>
+      <b class="${severity(t)}">${t.risk_score || 0} / 100</b></div>
+      ${evidence || "<p>No rules matched this payment.</p>"}
+      ${sum > 100 ? `<p style="margin-top:12px">${sum} points capped at 100.</p>` : ""}
+    </div>
+    ${
+      isOpen(t)
+        ? `<div class="decision"><button class="primary wide" id="decide">Review alert ${icon("arrow")}</button></div>`
+        : t.note
+          ? `<div class="decision"><h3>${reviewLabel(t)} · ${dateOf(t.reviewed_at)}</h3><p>${escapeText(t.note)}</p></div>`
+          : ""
+    }`;
+}
+function scrollDetail() {
+  if (matchMedia("(max-width:980px)").matches) $("detail").scrollIntoView({ block: "start" });
+}
+function resetList() {
+  page = 0;
+  selected = null;
+  renderList();
+}
+document
+  .querySelectorAll("[data-tab]")
+  .forEach((b) => (b.onclick = () => switchTab(b.dataset.tab)));
+$("query").oninput = resetList;
+$("risk").onchange = resetList;
+$("states").onclick = (e) => {
+  const button = e.target.closest("[data-state]");
+  if (!button) return;
+  state = button.dataset.state;
+  page = 0;
+  selected = null;
+  updatePage();
+};
+$("rows").onclick = (e) => {
+  if (e.target.id === "clearRule") {
+    ruleFilter = "";
+    resetList();
+    return;
+  }
+  const button = e.target.closest("[data-id]");
+  if (!button) return;
+  selected = data.events.find((t) => t.transaction_id === Number(button.dataset.id));
+  document
+    .querySelectorAll(".row")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+  showDetails();
+  scrollDetail();
+};
+$("rules").onclick = (e) => {
+  if (!e.target.dataset.rule) return;
+  switchTab("queue");
+  state = "All";
+  ruleFilter = e.target.dataset.rule;
+  updatePage();
+};
+document.querySelectorAll("[data-sort]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      descending = sort === b.dataset.sort ? !descending : true;
+      sort = b.dataset.sort;
+      resetList();
+    }),
+);
+$("prev").onclick = () => {
+  page--;
+  renderList();
+};
+$("next").onclick = () => {
+  page++;
+  renderList();
+};
+document.querySelectorAll(".close").forEach((b) => (b.onclick = () => b.closest("dialog").close()));
+
+$("export").onclick = () => {
+  const cols = [
+    "transaction_id",
+    "transaction_time",
+    "merchant_name",
+    "last4",
+    "amount",
+    "status",
+    "risk_score",
+    "severity",
+    "review_status",
+    "rules",
+  ];
+  const cell = (v) =>
+    '"' +
+    String(v ?? "")
+      .replace(/^[=+\-@\t\r]/, (c) => "'" + c)
+      .replaceAll('"', '""') +
+    '"';
+  const csv = [
+    cols.join(","),
+    ...filtered.map((t) =>
+      cols
+        .map((k) => cell(k === "rules" ? t.signals.map((s) => s.rule_code).join("|") : t[k]))
+        .join(","),
+    ),
+  ].join("\r\n");
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `cardwatch-${tab}.csv`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+};
+
+const paymentForm = $("paymentForm"),
+  reviewForm = $("reviewForm");
+function credit() {
+  const c = data.cards.find((c) => c.card_id === Number(paymentForm.elements.card_id.value));
+  $("credit").textContent = c
+    ? `${money(c.available_limit)} available · ${c.card_status.toLowerCase()}`
+    : "";
+}
+$("simulate").onclick = () => {
+  paymentForm.reset();
+  paymentForm.elements.card_id.innerHTML = data.cards
+    .map((c) => `<option value="${c.card_id}">${escapeText(nameOf(c))} · •••• ${c.last4}</option>`)
+    .join("");
+  paymentForm.elements.merchant_id.innerHTML = data.merchants
+    .map(
+      (m) =>
+        `<option value="${m.merchant_id}">${escapeText(m.merchant_name)} · ${m.risk_level.toLowerCase()} risk</option>`,
+    )
+    .join("");
+  pendingKey = crypto.randomUUID();
+  credit();
+  paymentForm.querySelector(".problem").textContent = "";
+  $("payment").showModal();
+};
+paymentForm.oninput = () => {
+  pendingKey = crypto.randomUUID();
+  credit();
+};
+$("detail").onclick = (e) => {
+  if (!e.target.closest("#decide")) return;
+  reviewForm.reset();
+  $("reviewSummary").textContent =
+    `Alert ${ref(selected.alert_id)} · ${selected.merchant_name} · ${money(selected.amount)}`;
+  $("reviewHint").textContent = offline
+    ? "Practice decision only. Reloading resets the sample."
+    : "This decision is final. It does not change the card balance.";
+  reviewForm.querySelector(".problem").textContent = "";
+  $("review").showModal();
+};
+async function submitForm(form, callback) {
+  const submit = form.querySelector('[type="submit"]');
+  if (submit.disabled) return;
+  submit.disabled = true;
+  form.querySelector(".problem").textContent = "";
+  try {
+    await callback(Object.fromEntries(new FormData(form)));
+    form.closest("dialog").close();
+  } catch (err) {
+    form.querySelector(".problem").textContent = err.message;
+  } finally {
+    submit.disabled = false;
+  }
+}
+paymentForm.onsubmit = (e) => {
+  e.preventDefault();
+  submitForm(paymentForm, async (f) => {
+    const result = await request("/api/transactions", {
+      request_id: pendingKey,
+      card_id: Number(f.card_id),
+      merchant_id: Number(f.merchant_id),
+      amount: f.amount,
+      city: f.city,
+      payment_mode: f.payment_mode,
+      simulate_failure: !!f.fail,
+    });
+    data = await request("/api/dashboard");
+    switchTab("events", result.transaction_id);
+    const t = data.events.find((t) => t.transaction_id === result.transaction_id);
+    if (selected !== t) {
+      page = Math.floor(filtered.indexOf(t) / perPage);
+      selected = t;
+      renderList();
+    }
+    notify(
+      `Payment ${ref(t.transaction_id)} · ${success(t) ? "Approved" : "Declined"} · ${t.risk_score || 0} risk points`,
+    );
+    scrollDetail();
+  });
+};
+reviewForm.onsubmit = (e) => {
+  e.preventDefault();
+  submitForm(reviewForm, async (f) => {
+    if (f.note.trim().length < 3)
+      throw Error("Please enter a review note of at least three characters.");
+    if (offline) {
+      Object.assign(selected, {
+        review_status: f.outcome,
+        note: f.note.trim(),
+        reviewed_at: new Date().toISOString(),
+      });
+    } else {
+      await request(`/api/alerts/${selected.alert_id}/review`, f);
+      data = await request("/api/dashboard");
+    }
+    const alert = ref(selected.alert_id);
+    switchTab("queue");
+    notify(`Alert ${alert} · ${f.outcome === "FRAUD" ? "Fraud confirmed" : "Cleared"}`);
+    $("workspace").scrollIntoView({ block: "nearest" });
+  });
+};
+(async () => {
+  try {
+    data = window.CARDWATCH_SAMPLE || (await request("/api/dashboard"));
+    switchTab("queue");
+  } catch (err) {
+    $("period").textContent = "Could not load the portfolio";
+    $("error").textContent = err.message;
+    $("error").hidden = false;
+    $("simulate").disabled = $("export").disabled = true;
+    document.querySelectorAll("nav button").forEach((b) => (b.disabled = true));
+  }
+})();
+</script>
+</body>
+</html>

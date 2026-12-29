@@ -106,7 +106,7 @@ class Integration(unittest.TestCase):
         cls.addClassCleanup(mysql, f"DROP DATABASE `{TEST_NAME}`;")
         db.DATABASE = TEST_NAME
         cls.addClassCleanup(setattr, db, "DATABASE", original)
-        for line in (ROOT / "setup.sql").read_text().splitlines():
+        for line in (ROOT / "sql" / "setup.sql").read_text().splitlines():
             if line.startswith("SOURCE "):
                 script = (ROOT / line.split()[1]).read_text(encoding="utf-8")
                 try:
@@ -115,13 +115,13 @@ class Integration(unittest.TestCase):
                     raise RuntimeError(e.stderr) from e
         cls.seed = db.snapshot()
         mysql(
-            (ROOT / "analytics.sql")
+            (ROOT / "sql" / "analytics.sql")
             .read_text(encoding="utf-8")
             .replace(original, TEST_NAME)
         )
 
     def test_sql_walkthrough(self):
-        script = (ROOT / "walkthrough.sql").read_text(encoding="utf-8")
+        script = (ROOT / "sql" / "walkthrough.sql").read_text(encoding="utf-8")
         report = mysql(script.replace("CreditCardFraudDemo", TEST_NAME))
         # A normal purchase, an over-limit decline and an approved alert.
         for expected in [

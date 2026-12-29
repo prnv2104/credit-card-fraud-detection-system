@@ -18,7 +18,7 @@ erDiagram
     FraudAlerts ||--o| AlertReviews : resolves
 ```
 
-There are 11 base tables. The original failed-attempt and daily-summary concepts are views over the ledger. They cannot become stale when a new transaction arrives. The card's available limit is deliberately stored to support a locked, constant-size balance check. The last query in `analytics.sql` reconciles it against the approved ledger.
+There are 11 base tables. The original failed-attempt and daily-summary concepts are views over the ledger. They cannot become stale when a new transaction arrives. The card's available limit is deliberately stored to support a locked, constant-size balance check. The last query in [the reporting script](../sql/analytics.sql) reconciles it against the approved ledger.
 
 ## Payment lifecycle
 
@@ -36,17 +36,18 @@ There are 11 base tables. The original failed-attempt and daily-summary concepts
 - `idx_card_history(card_id, transaction_time, transaction_id)` supports the card equality predicate, time range and deterministic ordering. A separate time index supports recent activity across cards. The request and email keys are already unique indexes.
 - `ReviewQueue` keeps one row per alert. For per-rule metrics, join to `SignalDetails`. Avoid summing payment amounts after that join because the same transaction can match multiple rules.
 
-## What changed from the SQL-only version
+## Rule weights
 
-| Earlier behavior | Current behavior |
-| --- | --- |
-| Initialization dropped the old database and loaded the sample before installing triggers | Fresh demo schema, triggers installed before any payments |
-| High-value thresholds differed between views and alerts | A single documented ₹1,00,000 boundary, covered by tests |
-| A batch query could duplicate alerts or lose a second reason | One alert per transaction and one evidence row per matched rule |
-| Unchecked deductions could take credit below zero | Card lock, server-side decision, balance constraint and rollback tests |
-| Failed payments appeared in spending totals | Revenue, totals and baseline include only approved payments |
-| Card records included full numbers and CVVs | New card records store an internal ID and a display suffix only |
-| Screenshots were mixed with current code | Historical screenshots kept separately under `docs/legacy` |
+| Rule | Condition | Points |
+| --- | --- | ---: |
+| High value | Attempt above ₹1,00,000 | 55 |
+| Repeated declines | Third or later decline in ten minutes | 45 |
+| Rapid activity | Fourth or later attempt in five minutes | 35 |
+| Spending spike | At least ₹5,000 and at least four times the previous 30-day approved mean, with three or more earlier approvals | 35 |
+| High-risk merchant | The merchant carries the demo high-risk flag | 25 |
+| Payment declined | Any decline | 10 |
+
+A score of zero creates no alert. Scores of 1–29 are low priority, 30–49 are medium and 50–100 are high. The [SQL rules](../sql/fraud_detection.sql) compute the evidence and store the individual contributions before capping the final score at 100.
 
 ## Interpreting results
 
