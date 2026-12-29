@@ -1,163 +1,52 @@
--- =====================================================
--- Credit Card Fraud Detection System
--- analytics.sql
--- =====================================================
-
--- =====================================================
--- WINDOW FUNCTIONS
--- =====================================================
-
--- ROW_NUMBER()
-SELECT
-    transaction_id,
-    amount,
-    ROW_NUMBER() OVER (ORDER BY amount DESC) AS RowNum
-FROM Transactions;
-
-
--- RANK()
-SELECT
-    transaction_id,
-    amount,
-    RANK() OVER (ORDER BY amount DESC) AS RankNum
-FROM Transactions;
-
-
--- DENSE_RANK()
-SELECT
-    transaction_id,
-    amount,
-    DENSE_RANK() OVER (ORDER BY amount DESC) AS DenseRank
-FROM Transactions;
-
-
--- ROW_NUMBER vs RANK vs DENSE_RANK
-SELECT
-    transaction_id,
-    amount,
-    ROW_NUMBER() OVER (ORDER BY amount DESC) AS RowNum,
-    RANK() OVER (ORDER BY amount DESC) AS RankNum,
-    DENSE_RANK() OVER (ORDER BY amount DESC) AS DenseRank
-FROM Transactions;
-
-
--- =====================================================
--- COMMON TABLE EXPRESSION (CTE)
--- =====================================================
-
-WITH HighTransactions AS
-(
-    SELECT
-        transaction_id,
-        amount,
-        city
-    FROM Transactions
-    WHERE amount > 10000
+USE CreditCardFraudDemo;
+-- 1. Approved spend per customer, with ties and a deterministic display order.
+WITH spend AS (
+    SELECT customer_id,first_name,last_name,SUM(amount) AS total_spent
+    FROM CustomerTransactions WHERE status='SUCCESS'
+    GROUP BY customer_id,first_name,last_name
 )
-SELECT *
-FROM HighTransactions;
+SELECT spend.*,ROW_NUMBER() OVER (ORDER BY total_spent DESC,customer_id) AS display_order,
+       RANK() OVER (ORDER BY total_spent DESC) AS spend_rank,
+       DENSE_RANK() OVER (ORDER BY total_spent DESC) AS spend_tier
+FROM spend ORDER BY display_order;
 
+-- 2. Keep declined amounts out of revenue and ticket size.
+SELECT merchant_id,merchant_name,COUNT(*) AS attempts,
+       SUM(IF(status='SUCCESS',amount,0)) AS revenue,
+       ROUND(AVG(IF(status='SUCCESS',amount,NULL)),2) AS average_approved,
+       ROUND(100*AVG(status='FAILED'),2) AS decline_pct
+FROM CustomerTransactions GROUP BY merchant_id,merchant_name ORDER BY revenue DESC;
 
--- =====================================================
--- ANALYTICAL QUERIES
--- =====================================================
+-- 3. Alert workload per day. A multi-rule alert is counted once.
+WITH days AS (
+    SELECT DATE(t.transaction_time) AS day_utc, COUNT(*) AS attempts,COUNT(a.alert_id) AS flags,
+           SUM(IF(t.status='SUCCESS',t.amount,0)) AS approved_spend
+    FROM Transactions t LEFT JOIN FraudAlerts a USING(transaction_id)
+    GROUP BY DATE(t.transaction_time)
+)
+SELECT days.*,ROUND(100*flags/attempts,2) AS flagged_pct,
+       flags-LAG(flags) OVER (ORDER BY day_utc) AS change_from_previous_active_day
+FROM days ORDER BY day_utc;
 
--- Query 1 : Highest Spending Customer
-SELECT
-    c.customer_id,
-    CONCAT(c.first_name,' ',c.last_name) AS Customer,
-    SUM(t.amount) AS TotalSpent
-FROM Customers c
-JOIN Cards cd
-ON c.customer_id = cd.customer_id
-JOIN Transactions t
-ON cd.card_id = t.card_id
-GROUP BY c.customer_id, c.first_name, c.last_name
-ORDER BY TotalSpent DESC;
+-- 4. Per-rule outcomes, excluding unresolved cases from the denominator.
+SELECT s.rule_code,COUNT(*) AS hits,COUNT(r.alert_id) AS reviewed,
+       ROUND(100*SUM(r.outcome='FRAUD')/NULLIF(COUNT(r.alert_id),0),2) AS fraud_pct_of_reviewed
+FROM TransactionSignals s JOIN FraudAlerts a USING(transaction_id)
+LEFT JOIN AlertReviews r USING(alert_id) GROUP BY s.rule_code ORDER BY hits DESC;
 
+-- 5. Card ledger with a stable order for simultaneous events.
+SELECT card_id,transaction_time,transaction_id,amount,status,
+       SUM(IF(status='SUCCESS',amount,0)) OVER (
+         PARTITION BY card_id ORDER BY transaction_time,transaction_id ROWS UNBOUNDED PRECEDING
+       ) AS cumulative_approved
+FROM Transactions ORDER BY card_id,transaction_time,transaction_id;
 
--- Query 2 : Merchant Revenue
-SELECT
-    m.merchant_name,
-    SUM(t.amount) AS Revenue
-FROM Merchants m
-JOIN Transactions t
-ON m.merchant_id = t.merchant_id
-GROUP BY m.merchant_name
-ORDER BY Revenue DESC;
-
-
--- Query 3 : Top 5 Highest Transactions
-SELECT
-    transaction_id,
-    amount,
-    city
-FROM Transactions
-ORDER BY amount DESC
-LIMIT 5;
-
-
--- Query 4 : Average Transaction Amount
-SELECT
-    AVG(amount) AS AverageTransaction
-FROM Transactions;
-
-
--- Query 5 : Successful vs Failed Transactions
-SELECT
-    status,
-    COUNT(*) AS TotalTransactions
-FROM Transactions
-GROUP BY status;
-
-
--- Query 6 : Customer with Maximum Transactions
-SELECT
-    c.customer_id,
-    CONCAT(c.first_name,' ',c.last_name) AS Customer,
-    COUNT(*) AS TotalTransactions
-FROM Customers c
-JOIN Cards cd
-ON c.customer_id = cd.customer_id
-JOIN Transactions t
-ON cd.card_id = t.card_id
-GROUP BY c.customer_id, c.first_name, c.last_name
-ORDER BY TotalTransactions DESC;
-
-
--- Query 7 : Fraud Alerts by Severity
-SELECT
-    severity,
-    COUNT(*) AS TotalAlerts
-FROM FraudAlerts
-GROUP BY severity;
-
-
--- Query 8 : Daily Transaction Summary
-SELECT
-    DATE(transaction_time) AS TransactionDate,
-    COUNT(*) AS TotalTransactions,
-    SUM(amount) AS TotalAmount
-FROM Transactions
-GROUP BY DATE(transaction_time);
-
-
--- Query 9 : City-wise Spending
-SELECT
-    city,
-    SUM(amount) AS TotalSpent
-FROM Transactions
-GROUP BY city
-ORDER BY TotalSpent DESC;
-
-
--- Query 10 : Payment Mode Usage
-SELECT
-    payment_mode,
-    COUNT(*) AS TotalTransactions
-FROM Transactions
-GROUP BY payment_mode;
-
--- =====================================================
--- END OF analytics.sql
--- =====================================================
+-- 6–10. Portfolio cuts and reconciliation. The last query should return no rows.
+SELECT transaction_id,amount,city FROM SuccessfulTransactions ORDER BY amount DESC,transaction_id LIMIT 5;
+SELECT city,SUM(amount) AS approved_spend FROM SuccessfulTransactions GROUP BY city ORDER BY approved_spend DESC;
+SELECT payment_mode,status,COUNT(*) AS attempts FROM Transactions GROUP BY payment_mode,status;
+SELECT severity,review_status,COUNT(*) AS cases FROM ReviewQueue GROUP BY severity,review_status;
+SELECT c.card_id,c.credit_limit,c.available_limit,COALESCE(SUM(t.amount),0) AS approved
+FROM Cards c LEFT JOIN SuccessfulTransactions t USING(card_id)
+GROUP BY c.card_id,c.credit_limit,c.available_limit
+HAVING c.credit_limit-c.available_limit<>approved;

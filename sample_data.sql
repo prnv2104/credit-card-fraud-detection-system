@@ -1,77 +1,74 @@
-INSERT INTO MerchantCategories (category_name) VALUES
-('Grocery'),
-('Electronics'),
-('Restaurant'),
-('Fuel'),
-('Healthcare'),
-('Travel'),
-('Fashion'),
-('Entertainment'),
-('Education'),
-('Online Shopping');
+-- Synthetic data. The seed goes through the same path as the simulator.
+USE CreditCardFraudDemo;
+INSERT INTO MerchantCategories(category_name) VALUES
+ ('Grocery'),('Electronics'),('Restaurant'),('Fuel'),('Healthcare'),('Travel'),
+ ('Fashion'),('Entertainment'),('Education'),('Online shopping');
+INSERT INTO Customers(first_name,last_name,email,city) VALUES
+ ('Rahul','Sharma','rahul@example.test','Delhi'),
+ ('Priya','Verma','priya@example.test','Mumbai'),
+ ('Aman','Singh','aman@example.test','Chandigarh'),
+ ('Sneha','Gupta','sneha@example.test','Bengaluru'),
+ ('Rohit','Mehta','rohit@example.test','Pune'),
+ ('Anjali','Kapoor','anjali@example.test','Jaipur'),
+ ('Vikas','Arora','vikas@example.test','Lucknow'),
+ ('Neha','Joshi','neha@example.test','Indore'),
+ ('Karan','Malhotra','karan@example.test','Hyderabad'),
+ ('Simran','Kaur','simran@example.test','Amritsar');
+INSERT INTO Merchants(merchant_name,category_id,city,risk_level) VALUES
+ ('Cartlane',10,'Bengaluru','LOW'),('Pixel Depot',2,'Bengaluru','MEDIUM'),
+ ('Green Basket',1,'Delhi','LOW'),('Daily Pantry',1,'Mumbai','LOW'),
+ ('Roast House',3,'Delhi','LOW'),('Field Trips',6,'Chandigarh','MEDIUM'),
+ ('Metro Fuel',4,'Delhi','LOW'),('Nova Tickets',8,'Jaipur','HIGH'),
+ ('Care Pharmacy',5,'Delhi','LOW'),('Jetline Travel',6,'Gurugram','MEDIUM');
+INSERT INTO Cards(card_id,customer_id,last4,credit_limit,available_limit,issued_date,expiry_date)
+SELECT customer_id,customer_id,LPAD(MOD(2507*customer_id+1921,10000),4,'0'),
+       200000+customer_id*10000,200000+customer_id*10000,'2020-01-01','2099-12-31'
+FROM Customers ORDER BY customer_id;
+INSERT INTO Cards(card_id,customer_id,last4,credit_limit,available_limit,issued_date,expiry_date)
+VALUES (11,1,'8136',25000,25000,'2020-01-01','2099-12-31');
+INSERT INTO CardBlocks(card_id,reason,blocked_on) VALUES(11,'Demo block','2020-02-01');
 
-INSERT INTO Customers
-(first_name,last_name,email,phone,dob,city,state)
-VALUES
-('Rahul','Sharma','rahul@gmail.com','9876543210','1998-04-10','Delhi','Delhi'),
-('Priya','Verma','priya@gmail.com','9876543211','1999-01-15','Mumbai','Maharashtra'),
-('Aman','Singh','aman@gmail.com','9876543212','1997-09-12','Chandigarh','Punjab'),
-('Sneha','Gupta','sneha@gmail.com','9876543213','2000-02-22','Bangalore','Karnataka'),
-('Rohit','Mehta','rohit@gmail.com','9876543214','1996-06-30','Pune','Maharashtra'),
-('Anjali','Kapoor','anjali@gmail.com','9876543215','1995-07-20','Jaipur','Rajasthan'),
-('Vikas','Arora','vikas@gmail.com','9876543216','1994-08-18','Lucknow','UP'),
-('Neha','Joshi','neha@gmail.com','9876543217','1998-11-01','Indore','MP'),
-('Karan','Malhotra','karan@gmail.com','9876543218','1999-12-25','Hyderabad','Telangana'),
-('Simran','Kaur','simran@gmail.com','9876543219','1997-03-19','Amritsar','Punjab');
+DELIMITER $$
+CREATE PROCEDURE SeedWeek()
+BEGIN
+    DECLARE d, n, c INT DEFAULT 0;
+    DECLARE day_start DATETIME;
+    DECLARE home_city VARCHAR(50);
+    DECLARE a BIGINT;
+    SET d=0;
+    WHILE d<7 DO
+        SET day_start=UTC_DATE() - INTERVAL (7-d) DAY;
+        SET n=0;
+        WHILE n<ELT(d+1,18,25,21,32,23,35,28) DO
+            SET c=1+MOD(n+3*d,10);
+            SELECT city INTO home_city FROM Customers WHERE customer_id=c;
+            CALL ProcessTransaction(c,CONCAT('day-',d,'-',n),ELT(1+MOD(3*n+d,9),1,2,3,4,5,6,7,9,10),
+                175+MOD(n*463+d*629,2600),day_start+INTERVAL (360+n*18) MINUTE,
+                home_city,ELT(1+MOD(n+d,4),'CHIP','ONLINE','SWIPE','CONTACTLESS'),FALSE);
+            SET n=n+1;
+        END WHILE;
+        CALL ProcessTransaction(d+1,CONCAT('decline-',d),3,780,day_start+INTERVAL 17 HOUR,'Delhi','CHIP',TRUE);
+        IF d IN (0,2,3,6) THEN
+            CALL ProcessTransaction(d+2,CONCAT('risk-',d),8,2100,day_start+INTERVAL 18 HOUR,'Jaipur','ONLINE',FALSE);
+        END IF;
+        IF d IN (1,3,5) THEN
+            CALL ProcessTransaction(d+2,CONCAT('spike-',d),6,18500+d*700,day_start+INTERVAL 19 HOUR,'Mumbai','ONLINE',FALSE);
+        END IF;
+        SET d=d+1;
+    END WHILE;
+    CALL ProcessTransaction(2,'burst-1',1,499,day_start+INTERVAL 1200 MINUTE,'Mumbai','ONLINE',TRUE);
+    CALL ProcessTransaction(2,'burst-2',1,499,day_start+INTERVAL 1201 MINUTE,'Mumbai','ONLINE',TRUE);
+    CALL ProcessTransaction(2,'burst-3',1,499,day_start+INTERVAL 1202 MINUTE,'Mumbai','ONLINE',TRUE);
+    CALL ProcessTransaction(2,'burst-4',1,499,day_start+INTERVAL 1203 MINUTE,'Mumbai','ONLINE',FALSE);
+    CALL ProcessTransaction(4,'over-limit',2,295000,day_start+INTERVAL 1240 MINUTE,'Delhi','ONLINE',FALSE);
+    CALL ProcessTransaction(9,'large',10,125000,day_start+INTERVAL 1275 MINUTE,'Hyderabad','ONLINE',FALSE);
+    CALL ProcessTransaction(6,'multi',8,112400,day_start+INTERVAL 1310 MINUTE,'Jaipur','ONLINE',FALSE);
 
-INSERT INTO Merchants
-(merchant_name, category_id, city, country, risk_level)
-VALUES
-('Amazon',10,'Bangalore','India','LOW'),
-('Flipkart',10,'Bangalore','India','LOW'),
-('Reliance Fresh',1,'Delhi','India','LOW'),
-('DMart',1,'Mumbai','India','LOW'),
-('Starbucks',3,'Delhi','India','LOW'),
-('Dominos',3,'Chandigarh','India','LOW'),
-('Indian Oil',4,'Delhi','India','LOW'),
-('HP Petrol Pump',4,'Jaipur','India','LOW'),
-('Apollo Hospital',5,'Delhi','India','LOW'),
-('MakeMyTrip',6,'Gurgaon','India','MEDIUM');
-
-INSERT INTO Cards
-(customer_id,card_number,expiry_date,cvv,credit_limit,available_limit,issued_date)
-VALUES
-(1,'4532010000000001','2029-12-31','123',100000,100000,'2024-01-01'),
-(2,'4532010000000002','2029-11-30','234',150000,150000,'2024-01-05'),
-(3,'4532010000000003','2028-10-31','345',80000,80000,'2024-01-10'),
-(4,'4532010000000004','2028-09-30','456',120000,120000,'2024-01-15'),
-(5,'4532010000000005','2029-08-31','567',90000,90000,'2024-01-20'),
-(6,'4532010000000006','2029-07-31','678',110000,110000,'2024-01-25'),
-(7,'4532010000000007','2028-06-30','789',95000,95000,'2024-02-01'),
-(8,'4532010000000008','2028-05-31','890',130000,130000,'2024-02-05'),
-(9,'4532010000000009','2029-04-30','901',200000,200000,'2024-02-10'),
-(10,'4532010000000010','2029-03-31','012',175000,175000,'2024-02-15');
-
-INSERT INTO Transactions
-(card_id, merchant_id, amount, transaction_time, city, payment_mode, status)
-VALUES
-(1,1,2500,'2026-08-01 10:15:00','Delhi','ONLINE','SUCCESS'),
-(2,2,15000,'2026-08-01 11:20:00','Mumbai','ONLINE','SUCCESS'),
-(3,3,800,'2026-08-01 12:10:00','Chandigarh','SWIPE','SUCCESS'),
-(4,4,3500,'2026-08-01 13:05:00','Bangalore','CONTACTLESS','SUCCESS'),
-(5,5,1200,'2026-08-01 14:00:00','Pune','SWIPE','SUCCESS'),
-(6,6,900,'2026-08-01 15:10:00','Jaipur','CHIP','SUCCESS'),
-(7,7,4500,'2026-08-01 16:30:00','Lucknow','SWIPE','SUCCESS'),
-(8,8,3000,'2026-08-01 17:00:00','Indore','CONTACTLESS','SUCCESS'),
-(9,9,18000,'2026-08-01 18:15:00','Hyderabad','ONLINE','SUCCESS'),
-(10,10,22000,'2026-08-01 19:45:00','Amritsar','ONLINE','SUCCESS'),
-(1,2,125000,'2026-08-02 09:30:00','Delhi','ONLINE','SUCCESS'),
-(1,5,300,'2026-08-02 09:35:00','Mumbai','SWIPE','SUCCESS'),
-(2,3,70000,'2026-08-02 10:15:00','Mumbai','ONLINE','FAILED'),
-(3,8,25000,'2026-08-02 11:20:00','Chandigarh','CONTACTLESS','SUCCESS'),
-(4,9,150000,'2026-08-02 12:00:00','Delhi','ONLINE','SUCCESS'),
-(5,1,5500,'2026-08-02 12:45:00','Pune','ONLINE','SUCCESS'),
-(6,4,450,'2026-08-02 13:15:00','Jaipur','SWIPE','SUCCESS'),
-(7,6,2500,'2026-08-02 14:20:00','Lucknow','CHIP','FAILED'),
-(8,7,9200,'2026-08-02 15:00:00','Indore','ONLINE','SUCCESS'),
-(9,10,32000,'2026-08-02 16:10:00','Hyderabad','ONLINE','SUCCESS');
+    SELECT MIN(alert_id) INTO a FROM FraudAlerts;
+    CALL ReviewAlert(a,'CLEARED','Customer confirmed a failed attempt in the demo.');
+    SELECT alert_id INTO a FROM ReviewQueue WHERE card_id=2 AND merchant_id=8 ORDER BY alert_id LIMIT 1;
+    CALL ReviewAlert(a,'FRAUD','Customer reported an unrecognised booking in the demo.');
+END$$
+DELIMITER ;
+CALL SeedWeek();
+DROP PROCEDURE SeedWeek;
